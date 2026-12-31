@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Announcements — Cleana</title>
+  <meta name="description" content="Official Cleana community announcements featuring upcoming cleanup events, important notices, safety information, and recycling guides." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="announcements.css" />
+</head>
+<body class="ann-body">
+  <a class="skip-link" href="#ann-main">Skip to announcements</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="announcements.html" class="nav-active" aria-current="page">Announcements</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="ann-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ann-main" id="ann-main">
+    <div class="container">
+      <!-- Page Intro -->
+      <div class="ann-head">
+        <div>
+          <span class="section-kicker">Community bulletin</span>
+          <h1>Community announcements</h1>
+          <p>Stay informed with upcoming cleanup events, important neighborhood notices, safety updates, and recycling guidelines.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="open-post-ann-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          Post announcement
+        </button>
+      </div>
+
+      <!-- Featured Pinned Banner -->
+      <section class="ann-featured" aria-label="Featured announcement">
+        <div class="ann-feat-copy">
+          <span class="eyebrow eyebrow-dark">
+            <span class="live-dot" aria-hidden="true"></span>
+            Featured · Important Notice
+          </span>
+          <h2>New Year Greenbelt Cleanup Kickoff — Saturday, Jan 2</h2>
+          <p>Municipal recycling trucks will be stationed at the West Bend Trailhead from 9:45 AM to collect sorted plastic, glass, and organic waste. Please arrive 15 minutes early for glove distribution and safety briefing.</p>
+          <div class="ann-feat-actions">
+            <a href="campaign-details.html?id=camp-riverfront" class="btn btn-lg ann-btn-white">View event details</a>
+            <a href="register-volunteer.html" class="btn btn-lg ann-btn-ghost">Register as volunteer</a>
+          </div>
+        </div>
+        <div class="ann-feat-meta">
+          <div class="afm-box">
+            <span>Date</span>
+            <strong>Sat, Jan 2, 2027</strong>
+          </div>
+          <div class="afm-box">
+            <span>Check-in</span>
+            <strong>7:15 AM Sharp</strong>
+          </div>
+          <div class="afm-box">
+            <span>Location</span>
+            <strong>West Bend Trailhead</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content Split -->
+      <div class="ann-grid">
+        <!-- Left: Announcements Feed -->
+        <section class="ann-feed-col" aria-label="Latest announcements">
+          <div class="ann-toolbar">
+            <div class="filter-pills" role="tablist" aria-label="Filter announcements">
+              <button class="pill active" type="button" data-a-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="pill" type="button" data-a-filter="Event" role="tab" aria-selected="false">Upcoming Events</button>
+              <button class="pill" type="button" data-a-filter="Important" role="tab" aria-selected="false">Important</button>
+              <button class="pill" type="button" data-a-filter="Safety" role="tab" aria-selected="false">Safety &amp; Weather</button>
+              <button class="pill" type="button" data-a-filter="Update" role="tab" aria-selected="false">Updates</button>
+            </div>
+          </div>
+
+          <div class="ann-list" id="ann-list"></div>
+          <div class="empty-state" id="ann-empty" hidden>
+            <h3>No announcements in this category</h3>
+            <p>Check back soon or post a new community notice.</p>
+          </div>
+        </section>
+
+        <!-- Right Sidebar: Upcoming Events & Important Info -->
+        <aside class="ann-sidebar" aria-label="Upcoming events and important information">
+          <!-- Upcoming Events -->
+          <section class="ann-side-card" aria-labelledby="upcoming-ev-title">
+            <div class="asc-head">
+              <h2 id="upcoming-ev-title">Upcoming events</h2>
+              <a href="schedule.html" class="asc-link">Calendar</a>
+            </div>
+            <ul class="ann-ev-list" id="ann-ev-list"></ul>
+          </section>
+
+          <!-- Important Information Quick Guide -->
+          <section class="ann-side-card ann-info-card" aria-labelledby="imp-info-title">
+            <span class="section-kicker">Quick reference</span>
+            <h2 id="imp-info-title">Important information</h2>
+            <ul class="info-list">
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <div>
+                  <strong>Safety essentials</strong>
+                  <span>Closed-toe shoes, sun cap, and reusable gloves are required for every drive.</span>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/></svg>
+                </span>
+                <div>
+                  <strong>3-bag sorting rule</strong>
+                  <span>Green = organic, White = plastic/paper recyclables, Dark = general waste.</span>
+                </div>
+              </li>
+              <li>
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+                </span>
+                <div>
+                  <strong>Coordinator helpline</strong>
+                  <span>Drive-day desk: +91 98401 00112 · hello@cleana.app</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Subscribe Box -->
+          <section class="ann-side-card" aria-labelledby="sub-title">
+            <h2 id="sub-title">Get weekly alerts</h2>
+            <p class="sub-copy">Receive upcoming weekend dates and important notices in one digest.</p>
+            <form class="sub-form" id="ann-sub-form" novalidate>
+              <input type="email" id="ann-sub-email" placeholder="you@example.com" required aria-label="Email for weekly cleanup alerts" />
+              <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Post Announcement Modal -->
+  <div class="modal-backdrop" id="post-ann-modal" role="dialog" aria-modal="true" aria-labelledby="post-ann-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">Community bulletin</span>
+          <h2 id="post-ann-title">Post an announcement</h2>
+        </div>
+        <button class="icon-close" type="button" id="pa-close" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="post-ann-form" class="modal-form" novalidate>
+        <div class="field">
+          <label for="pa-title">Announcement title</label>
+          <input id="pa-title" type="text" placeholder="e.g., Extra drinking water station added at North Pier" maxlength="80" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="pa-category">Category</label>
+            <select id="pa-category">
+              <option value="Event">Upcoming Event</option>
+              <option value="Important">Important Notice</option>
+              <option value="Safety">Safety &amp; Weather</option>
+              <option value="Update">General Update</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pa-author">Posted by</label>
+            <input id="pa-author" type="text" placeholder="Organizer or group" maxlength="45" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="pa-body">Details</label>
+          <textarea id="pa-body" rows="3" maxlength="320" placeholder="Share key dates, instructions, or important updates..." required style="padding:11px 13px;border-radius:12px;border:1px solid var(--border-strong);font:inherit;resize:vertical;"></textarea>
+        </div>
+        <p class="form-error" id="pa-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="pa-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="announcements.js"></script>
+</body>
+</html>
