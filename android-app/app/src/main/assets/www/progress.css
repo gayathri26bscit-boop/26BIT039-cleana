@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Cleana — Campaign Progress Page
+   Shares design tokens with styles.css and dashboard.css
+   ========================================================================== */
+
+/* Overall Program Completion Hero */
+.prog-hero-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 28px;
+}
+
+.prog-ring-box {
+  flex-shrink: 0;
+}
+.prog-ring {
+  width: 150px;
+  height: 150px;
+  display: block;
+}
+#ov-ring-arc {
+  transition: stroke-dashoffset 0.5s var(--ease);
+}
+.ov-ring-val {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  fill: var(--ink-900);
+}
+.ov-ring-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink-400);
+}
+
+.prog-hero-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.prog-hero-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.prog-hero-head h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.ov-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ov-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  font-variant-numeric: tabular-nums;
+}
+.ov-metric-top strong {
+  color: var(--brand-700);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+}
+.ov-metric .progress-track {
+  margin-top: 0;
+}
+.bar-mid {
+  background: linear-gradient(90deg, #24a85b, #57c285) !important;
+}
+.bar-deep {
+  background: linear-gradient(90deg, #0d2818, #157f47) !important;
+}
+
+/* Controls */
+.prog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.prog-sort {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+/* Per-Campaign Cards Grid */
+.prog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pg-card {
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s ease;
+}
+.pg-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.pg-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.pg-title-wrap h3 {
+  margin-top: 8px;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--ink-900);
+  line-height: 1.25;
+}
+.pg-title-wrap p {
+  margin-top: 3px;
+  font-size: 0.8rem;
+  color: var(--ink-400);
+}
+
+.pg-pct-badge {
+  min-width: 72px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--brand-100);
+  border: 1px solid var(--brand-200);
+  text-align: center;
+  flex-shrink: 0;
+}
+.pg-pct-badge strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 800;
+  color: var(--brand-700);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.pg-pct-badge span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-700);
+}
+
+.pg-overall-wrap .progress-track {
+  margin-top: 0;
+  height: 11px;
+}
+.pg-status-row {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+.pg-status-pill {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.pgs-complete { background: var(--brand-600); color: #ffffff; }
+.pgs-high { background: #d4f0de; color: #0e5830; }
+.pgs-mid { background: var(--bg-sage); color: var(--ink-700); }
+
+/* Individual Sub-bars */
+.pg-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 15px;
+  border-radius: 16px;
+  background: var(--bg-mint);
+  border: 1px solid var(--border);
+}
+.pg-m-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pg-m-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-700);
+  font-variant-numeric: tabular-nums;
+}
+.pg-m-top strong {
+  color: var(--ink-900);
+}
+.pg-m-row .progress-track {
+  margin-top: 0;
+  height: 6px;
+}
+
+.pg-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.pg-foot-links {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 1120px) {
+  .prog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .prog-hero-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    padding: 20px;
+  }
+}

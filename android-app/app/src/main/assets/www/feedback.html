@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Feedback — Cleana</title>
+  <meta name="description" content="Share your Cleana cleanup campaign experience, rate organization and supplies, and help improve future community drives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="feedback.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="fb-body">
+  <a class="skip-link" href="#fb-main">Skip to feedback form</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="feedback.html" class="nav-active" aria-current="page">Feedback</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="fb-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="fb-main" id="fb-main">
+    <div class="container">
+      <!-- Intro -->
+      <div class="fb-intro">
+        <span class="section-kicker">Volunteer voices</span>
+        <h1>Share your campaign experience</h1>
+        <p>Your feedback helps organizers improve safety, supply readiness, check-in flow, and teamwork for every future neighborhood cleanup.</p>
+      </div>
+
+      <div class="fb-grid">
+        <!-- Left: Feedback Form -->
+        <section class="fb-card" aria-labelledby="fb-form-heading">
+          <!-- Confirmation View -->
+          <div class="fb-success" id="fb-success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2>Thank you for your feedback!</h2>
+            <p>Your review for <strong id="fb-sum-camp">Greenbelt Riverfront Drive</strong> is now live in the community stories feed.</p>
+            <div class="fb-sum-stars" id="fb-sum-stars" aria-label="Submitted rating"></div>
+            <div class="success-actions">
+              <button type="button" class="btn btn-primary" id="fb-another-btn">Share another review</button>
+              <a href="campaigns.html" class="btn btn-outline">Browse campaigns</a>
+            </div>
+          </div>
+
+          <form id="fb-form" novalidate>
+            <div class="fb-card-head">
+              <span class="section-kicker">Post-drive survey</span>
+              <h2 id="fb-form-heading">How did the cleanup go?</h2>
+            </div>
+
+            <div class="fb-alert" id="fb-alert" role="alert" hidden></div>
+
+            <div class="fb-fields">
+              <!-- Campaign Select -->
+              <div class="fb-field">
+                <label for="fb-campaign">Which campaign did you join? <span class="req" aria-hidden="true">*</span></label>
+                <select id="fb-campaign" name="campaign" required></select>
+              </div>
+
+              <!-- Star Rating -->
+              <div class="fb-field">
+                <label>Overall experience rating <span class="req" aria-hidden="true">*</span></label>
+                <div class="star-picker-row">
+                  <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Overall rating from 1 to 5 stars">
+                    <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+                    <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+                    <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+                    <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+                    <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+                  </div>
+                  <span class="star-label" id="star-label">Select a rating</span>
+                </div>
+              </div>
+
+              <!-- Quick Highlight Chips -->
+              <div class="fb-field">
+                <label>What stood out? (select any)</label>
+                <div class="fb-chips" id="highlight-chips">
+                  <button type="button" class="hl-chip" data-tag="Well organized">Well organized</button>
+                  <button type="button" class="hl-chip" data-tag="Great team spirit">Great team spirit</button>
+                  <button type="button" class="hl-chip" data-tag="Supplies ready">Supplies ready</button>
+                  <button type="button" class="hl-chip" data-tag="Easy check-in">Easy check-in</button>
+                  <button type="button" class="hl-chip" data-tag="Clear sorting">Clear sorting</button>
+                  <button type="button" class="hl-chip" data-tag="Safe environment">Safe environment</button>
+                </div>
+              </div>
+
+              <!-- Comment -->
+              <div class="fb-field">
+                <div class="fb-label-row">
+                  <label for="fb-message">Share your experience <span class="req" aria-hidden="true">*</span></label>
+                  <span class="char-count" id="fb-char-count">0 / 400</span>
+                </div>
+                <textarea id="fb-message" name="message" rows="4" maxlength="400" placeholder="Tell us what went well, memorable moments with your team, or anything organizers could improve next time..." required></textarea>
+              </div>
+
+              <!-- Recommend Toggle -->
+              <div class="fb-field">
+                <label>Would you recommend joining another Cleana drive?</label>
+                <div class="rec-group" role="radiogroup" aria-label="Recommendation">
+                  <button type="button" class="rec-btn active" data-rec="Yes">Yes, definitely</button>
+                  <button type="button" class="rec-btn" data-rec="Maybe">Maybe</button>
+                  <button type="button" class="rec-btn" data-rec="No">Needs work</button>
+                </div>
+              </div>
+
+              <!-- Name & Email -->
+              <div class="fb-row">
+                <div class="fb-field">
+                  <label for="fb-name">Your name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="fb-name" name="name" type="text" placeholder="e.g., Priya Sharma" maxlength="50" required />
+                </div>
+                <div class="fb-field">
+                  <label for="fb-email">Email (optional)</label>
+                  <input id="fb-email" name="email" type="email" placeholder="Not shown publicly" maxlength="70" />
+                </div>
+              </div>
+            </div>
+
+            <div class="fb-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                Submit feedback
+              </button>
+              <button type="reset" class="btn btn-outline btn-lg">Clear form</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Summary Stats & Recent Reviews -->
+        <aside class="fb-sidebar" aria-label="Community ratings and recent feedback">
+          <section class="fb-summary-card">
+            <div class="fb-avg-row">
+              <div>
+                <span class="fb-avg-num" id="fb-avg-num">4.8</span>
+                <div class="fb-avg-stars" aria-hidden="true">★★★★★</div>
+                <span class="fb-total-lbl" id="fb-total-lbl">Based on 4 reviews</span>
+              </div>
+              <div class="fb-rec-badge">
+                <strong id="fb-rec-pct">100%</strong>
+                <span>Recommend</span>
+              </div>
+            </div>
+            <div class="rating-bars" id="rating-bars"></div>
+          </section>
+
+          <section class="fb-reviews-card" aria-labelledby="stories-title">
+            <div class="fb-rev-head">
+              <h3 id="stories-title">Recent volunteer stories</h3>
+              <select class="fb-mini-select" id="fb-filter-select" aria-label="Filter reviews by rating">
+                <option value="all">All ratings</option>
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars &amp; below</option>
+              </select>
+            </div>
+            <ul class="fb-list" id="fb-list"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="feedback.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>

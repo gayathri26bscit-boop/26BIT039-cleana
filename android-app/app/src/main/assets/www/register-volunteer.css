@@ -1,0 +1,435 @@
+/* ==========================================================================
+   Cleana — Volunteer Registration Page
+   Shares design tokens with styles.css
+   ========================================================================== */
+
+.vol-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(60% 48% at 92% 8%, rgba(215, 243, 224, 0.58) 0%, rgba(244, 249, 245, 0) 70%),
+    var(--bg-mint);
+}
+
+.nav-links .nav-active {
+  color: var(--brand-700);
+  font-weight: 700;
+}
+
+.vol-main {
+  padding: 40px 0 72px;
+}
+
+/* Intro */
+.vol-intro {
+  max-width: 640px;
+  margin-bottom: 30px;
+}
+.vol-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--brand-700);
+}
+.vol-back:hover {
+  text-decoration: underline;
+}
+.vol-intro h1 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.vol-intro p {
+  margin-top: 10px;
+  color: var(--ink-500);
+  font-size: 1.02rem;
+}
+
+/* Grid */
+.vol-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Form Card */
+.vol-card {
+  padding: 34px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
+
+.vol-card-head {
+  margin-bottom: 22px;
+}
+.vol-card-head h2 {
+  font-size: 1.48rem;
+  font-weight: 700;
+}
+
+.vol-alert {
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  font-size: 0.87rem;
+  font-weight: 500;
+}
+.vol-alert[hidden] {
+  display: none;
+}
+
+.vol-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.vol-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.vol-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.vol-field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.req {
+  color: var(--brand-600);
+}
+
+.vol-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.char-count {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.vol-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.vol-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--ink-400);
+  pointer-events: none;
+  transition: color 0.16s ease;
+}
+
+.vol-input-wrap input,
+.vol-field > select,
+.vol-field textarea {
+  width: 100%;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-white);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.vol-input-wrap input {
+  height: 48px;
+  padding: 0 14px 0 44px;
+}
+.vol-field > select {
+  height: 46px;
+  padding: 0 13px;
+}
+.vol-field textarea {
+  padding: 13px 14px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 98px;
+}
+
+.vol-input-wrap input:hover,
+.vol-field > select:hover,
+.vol-field textarea:hover {
+  border-color: var(--border-strong);
+}
+
+.vol-input-wrap input:focus,
+.vol-field > select:focus,
+.vol-field textarea:focus {
+  outline: none;
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 4px rgba(21, 127, 71, 0.11);
+}
+.vol-input-wrap:focus-within .vol-icon {
+  color: var(--brand-600);
+}
+
+.vol-input-wrap input.invalid,
+.vol-field textarea.invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.08);
+}
+
+.vol-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.vol-note {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: var(--ink-400);
+}
+
+/* Success State */
+.vol-success {
+  text-align: center;
+  padding: 18px 8px;
+}
+.vol-success[hidden] {
+  display: none;
+}
+.success-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--brand-600);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 28px rgba(21, 127, 71, 0.25);
+}
+.vol-success h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.vol-success > p {
+  margin-top: 8px;
+  color: var(--ink-500);
+  font-size: 1rem;
+}
+.success-summary {
+  margin: 24px auto;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-mint);
+  border: 1px solid var(--border);
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.sum-item span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-400);
+}
+.sum-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--ink-900);
+  word-break: break-word;
+}
+.sum-wide {
+  grid-column: span 2;
+}
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Right Sidebar */
+.vol-sidebar {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vol-photo-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 290px;
+  background: var(--ink-900);
+  box-shadow: var(--shadow-md);
+}
+.vol-photo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.vol-photo-overlay {
+  position: relative;
+  z-index: 1;
+  min-height: 290px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  background: linear-gradient(180deg, rgba(13, 40, 24, 0.1) 0%, rgba(13, 40, 24, 0.72) 55%, rgba(13, 40, 24, 0.92) 100%);
+  color: #ffffff;
+}
+.vol-photo-overlay .badge-white {
+  align-self: flex-start;
+  margin-bottom: auto;
+}
+.vol-photo-overlay h3 {
+  color: #ffffff;
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.24;
+}
+.vol-photo-overlay p {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #dcf0e4;
+}
+
+/* Recent Volunteers Roster */
+.roster-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.roster-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.roster-head h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+.roster-head p {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  color: var(--ink-400);
+}
+
+.roster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.roster-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--bg-mint);
+  border: 1px solid var(--border);
+}
+.roster-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-600);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.roster-avatar.alt {
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+.roster-info {
+  min-width: 0;
+  flex: 1;
+}
+.roster-info strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roster-info span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.roster-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-400);
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .vol-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vol-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .vol-main {
+    padding: 26px 0 56px;
+  }
+  .vol-card {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+  .vol-row,
+  .success-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sum-wide {
+    grid-column: auto;
+  }
+  .vol-actions .btn {
+    width: 100%;
+  }
+}

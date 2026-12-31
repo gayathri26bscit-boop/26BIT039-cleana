@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Assignment — Cleana</title>
+  <meta name="description" content="Administrator console to assign, reassign, prioritize, and track cleanup activities across registered Cleana volunteers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="tasks.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#tasks-main">Skip to task assignment</a>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="dash-layout">
+    <!-- Shared Dashboard Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand" aria-label="Cleana home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+              <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">cleana</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-label">Workspace</span>
+        <a href="dashboard.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="waste-tracker.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/><path d="m9.5 6.5 1.4-2.4a1.8 1.8 0 0 1 3.1 0l3.7 6.4"/><path d="m14 15-3 3 3 3"/></svg>
+          Waste Tracking
+        </a>
+        <a href="notifications.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Notifications
+        </a>
+        <a href="schedule.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Schedule
+        </a>
+        <a href="tasks.html" class="side-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Task Assignment
+          <span class="side-count" id="side-pending-count">0</span>
+        </a>
+        <a href="checklist.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="m8 12 3 3 5-6"/></svg>
+          Checklist
+        </a>
+        <a href="attendance.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+          Attendance
+        </a>
+        <a href="volunteers.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Volunteers
+        </a>
+        <a href="campaigns.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Campaigns
+        </a>
+
+        <span class="sidebar-label sidebar-label-spaced">Quick Links</span>
+        <a href="register-campaign.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+          Register campaign
+        </a>
+        <a href="register-volunteer.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Volunteer form
+        </a>
+        <a href="index.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Homepage
+        </a>
+        <a href="auth.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          Account
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="auth.html" class="profile-chip" id="sidebar-profile">
+          <span class="profile-avatar" id="profile-avatar">AD</span>
+          <div class="profile-meta">
+            <strong id="profile-name">Administrator</strong>
+            <span id="profile-sub">Manage assignments</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="dash-content">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>Task Assignment</h1>
+            <p class="topbar-sub">Assign cleanup activities, balance workloads, and track completion status</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <label class="dash-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="ta-search" placeholder="Search tasks or assignees..." autocomplete="off" />
+          </label>
+        </div>
+      </header>
+
+      <main class="dash-main" id="tasks-main">
+        <!-- Mini KPI Strip -->
+        <section class="kpi-grid" aria-label="Task metrics">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Total Activities</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="ta-kpi-total">0</div>
+            <div class="kpi-foot"><span class="kpi-pill" id="ta-kpi-total-pill">Synced live</span></div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Pending Tasks</span>
+              <span class="kpi-icon icon-pending" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="ta-kpi-pending">0</div>
+            <div class="kpi-foot"><span class="kpi-pill pill-pending" id="ta-kpi-high-pill">0 high priority</span></div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Completed Tasks</span>
+              <span class="kpi-icon icon-solid" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="ta-kpi-completed">0</div>
+            <div class="kpi-foot"><span class="kpi-pill" id="ta-kpi-pct-pill">0% complete</span></div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Active Volunteers</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="ta-kpi-vols">0</div>
+            <div class="kpi-foot"><span class="kpi-pill" id="ta-kpi-unassigned-pill">0 available</span></div>
+          </article>
+        </section>
+
+        <!-- Two-Column Workspace: Assign Form + Workload -->
+        <div class="ta-top-grid">
+          <!-- Assignment Form Card -->
+          <section class="panel ta-form-panel" aria-labelledby="assign-form-heading">
+            <div class="panel-head-compact">
+              <div>
+                <span class="section-kicker">Admin action</span>
+                <h2 id="assign-form-heading">Assign a cleanup activity</h2>
+                <p class="panel-sub-sm">Choose a campaign activity, pick a volunteer, and set priority and due date.</p>
+              </div>
+            </div>
+
+            <div class="ta-alert" id="ta-alert" role="alert" hidden></div>
+
+            <form id="ta-assign-form" class="ta-form" novalidate>
+              <div class="ta-field">
+                <label for="ta-title">Cleanup activity / task <span class="req" aria-hidden="true">*</span></label>
+                <input id="ta-title" name="title" type="text" placeholder="e.g., Coordinate plastic sorting desk at Zone A" maxlength="90" required />
+                <div class="quick-templates" aria-label="Quick activity templates">
+                  <button type="button" class="tpl-chip" data-tpl="Manage glove & bag distribution desk">Glove desk</button>
+                  <button type="button" class="tpl-chip" data-tpl="Lead Zone A litter sweep & safety check">Zone A sweep</button>
+                  <button type="button" class="tpl-chip" data-tpl="Sort plastics, glass & organic waste">Waste sorting</button>
+                  <button type="button" class="tpl-chip" data-tpl="Coordinate municipal pickup truck">Pickup van</button>
+                </div>
+              </div>
+
+              <div class="ta-row">
+                <div class="ta-field">
+                  <label for="ta-volunteer">Assign to volunteer <span class="req" aria-hidden="true">*</span></label>
+                  <select id="ta-volunteer" name="volunteer" required></select>
+                </div>
+
+                <div class="ta-field">
+                  <label for="ta-campaign">Campaign <span class="req" aria-hidden="true">*</span></label>
+                  <select id="ta-campaign" name="campaign" required></select>
+                </div>
+              </div>
+
+              <div class="ta-row ta-row-3">
+                <div class="ta-field">
+                  <label for="ta-priority">Priority</label>
+                  <select id="ta-priority" name="priority">
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+
+                <div class="ta-field">
+                  <label for="ta-zone">Zone / Area</label>
+                  <select id="ta-zone" name="zone">
+                    <option value="Zone A">Zone A</option>
+                    <option value="Zone B">Zone B</option>
+                    <option value="Zone C">Zone C</option>
+                    <option value="Check-in Gate">Check-in Gate</option>
+                  </select>
+                </div>
+
+                <div class="ta-field">
+                  <label for="ta-due">Due date</label>
+                  <input id="ta-due" name="due" type="date" />
+                </div>
+              </div>
+
+              <div class="ta-field">
+                <label for="ta-notes">Instructions / notes (optional)</label>
+                <textarea id="ta-notes" name="notes" rows="2" maxlength="200" placeholder="Add equipment needed, meeting landmark, or contact instructions..."></textarea>
+              </div>
+
+              <div class="ta-actions">
+                <button type="submit" class="btn btn-primary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  Assign activity
+                </button>
+                <button type="reset" class="btn btn-outline">Clear</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Volunteer Workload Balance Card -->
+          <section class="panel" aria-labelledby="workload-heading">
+            <div class="panel-head-compact">
+              <div>
+                <span class="section-kicker">Team load</span>
+                <h2 id="workload-heading">Volunteer workload</h2>
+                <p class="panel-sub-sm">Spot available volunteers before assigning more tasks.</p>
+              </div>
+              <a href="volunteers.html" class="badge badge-soft">Directory</a>
+            </div>
+            <ul class="workload-list" id="workload-list"></ul>
+          </section>
+        </div>
+
+        <!-- Assigned Activities Table -->
+        <section class="panel" aria-labelledby="assigned-list-heading">
+          <div class="ta-table-head">
+            <div>
+              <h2 id="assigned-list-heading">All Assigned Cleanup Activities</h2>
+              <p>Reassign any task inline, toggle completion status, or filter by volunteer and priority.</p>
+            </div>
+            <div class="seg-tabs" role="tablist" aria-label="Filter tasks by status">
+              <button class="seg-tab active" type="button" data-status-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="seg-tab" type="button" data-status-filter="pending" role="tab" aria-selected="false">Pending</button>
+              <button class="seg-tab" type="button" data-status-filter="completed" role="tab" aria-selected="false">Completed</button>
+            </div>
+          </div>
+
+          <div class="ta-filters-bar">
+            <select class="vm-select" id="ta-filter-campaign" aria-label="Filter by campaign">
+              <option value="all">All campaigns</option>
+            </select>
+            <select class="vm-select" id="ta-filter-priority" aria-label="Filter by priority">
+              <option value="all">All priorities</option>
+              <option value="High">High priority</option>
+              <option value="Normal">Normal priority</option>
+              <option value="Low">Low priority</option>
+            </select>
+            <span class="vm-result-count" id="ta-count-label">0 activities</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table ta-table">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Activity</th>
+                  <th>Assigned volunteer</th>
+                  <th>Campaign &amp; zone</th>
+                  <th>Due</th>
+                  <th>Priority</th>
+                  <th class="th-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ta-tbody"></tbody>
+            </table>
+          </div>
+          <p class="panel-empty" id="ta-empty" hidden>No cleanup activities match this filter. Assign a new activity above.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="tasks.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Cleana — Volunteer Attendance Page
+   Shares design tokens with styles.css and dashboard.css
+   ========================================================================== */
+
+/* Session Selector Bar */
+.att-session-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(170px, 0.7fr) minmax(200px, 1fr);
+  align-items: end;
+  gap: 18px;
+}
+
+.att-session-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.att-session-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-400);
+}
+.att-session-field select,
+.att-session-field input {
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-mint);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  outline: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.att-session-field select:focus,
+.att-session-field input:focus {
+  background: var(--bg-white);
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px rgba(21, 127, 71, 0.1);
+}
+
+.att-progress-wrap {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-mint);
+  border: 1px solid var(--border);
+}
+.att-prog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+.att-prog-top strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--brand-700);
+  font-variant-numeric: tabular-nums;
+}
+.att-progress-wrap .progress-track {
+  margin-top: 0;
+}
+
+/* Absent KPI accent */
+.icon-absent {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca;
+}
+.pill-absent {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca;
+}
+
+/* Toolbar */
+.att-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.att-toolbar h2 {
+  font-size: 1.22rem;
+  font-weight: 700;
+}
+.att-toolbar p {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  color: var(--ink-400);
+}
+
+.att-search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.att-search {
+  flex: 1 1 240px;
+  max-width: 340px;
+  width: auto;
+}
+.att-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Roll-Call Table */
+.att-table {
+  min-width: 740px;
+}
+.att-person {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.att-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--brand-600);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.att-avatar.alt {
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+.att-name {
+  display: block;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+.att-role {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-400);
+}
+
+.att-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.att-status-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.st-present {
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+.st-present i {
+  background: var(--brand-600);
+}
+.st-absent {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.st-absent i {
+  background: #dc2626;
+}
+.st-unmarked {
+  background: var(--bg-sage);
+  color: var(--ink-500);
+}
+.st-unmarked i {
+  background: var(--ink-400);
+}
+
+.att-time {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Present / Absent Toggle Pair */
+.att-toggle-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-mint);
+  border: 1px solid var(--border);
+  gap: 3px;
+}
+.att-btn {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.att-btn:hover {
+  color: var(--ink-900);
+  background: var(--bg-white);
+}
+.att-btn.btn-present.active {
+  background: var(--brand-600);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(21, 127, 71, 0.24);
+}
+.att-btn.btn-absent.active {
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.22);
+}
+
+.att-row-present td {
+  background: #f8fdf9;
+}
+.att-row-absent td {
+  background: #fffafa;
+}
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .att-session-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .att-progress-wrap {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .att-session-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .att-progress-wrap {
+    grid-column: auto;
+  }
+  .att-search {
+    max-width: none;
+    width: 100%;
+  }
+}

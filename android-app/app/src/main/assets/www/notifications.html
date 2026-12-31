@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — Cleana</title>
+  <meta name="description" content="Stay updated with new Cleana cleanup campaign announcements, important schedule updates, and task alerts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="notifications.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#notif-main">Skip to notifications</a>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="dash-layout">
+    <!-- Shared Dashboard Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand" aria-label="Cleana home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+              <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">cleana</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-label">Workspace</span>
+        <a href="dashboard.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="waste-tracker.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/><path d="m9.5 6.5 1.4-2.4a1.8 1.8 0 0 1 3.1 0l3.7 6.4"/><path d="m14 15-3 3 3 3"/></svg>
+          Waste Tracking
+        </a>
+        <a href="notifications.html" class="side-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Notifications
+          <span class="side-count" id="side-unread-count">0</span>
+        </a>
+        <a href="schedule.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Schedule
+        </a>
+        <a href="tasks.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Task Assignment
+        </a>
+        <a href="volunteers.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Volunteers
+        </a>
+        <a href="campaigns.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Campaigns
+        </a>
+
+        <span class="sidebar-label sidebar-label-spaced">Quick Links</span>
+        <a href="announcements.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          Announcements
+        </a>
+        <a href="report.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+          Report issue
+        </a>
+        <a href="search.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Search campaigns
+        </a>
+        <a href="index.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Homepage
+        </a>
+        <a href="auth.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          Account
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="auth.html" class="profile-chip" id="sidebar-profile">
+          <span class="profile-avatar" id="profile-avatar">CL</span>
+          <div class="profile-meta">
+            <strong id="profile-name">Organizer</strong>
+            <span id="profile-sub">Sign in or manage</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="dash-content">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>Notifications &amp; Updates</h1>
+            <p class="topbar-sub">New campaign announcements, volunteer reminders, and important drive-day alerts</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" id="mark-all-btn" type="button">Mark all read</button>
+          <button class="btn btn-primary btn-sm" id="open-announce-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            New announcement
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-main" id="notif-main">
+        <!-- Pinned Highlight Banner -->
+        <section class="pinned-banner" id="pinned-banner" aria-label="Pinned important announcement">
+          <div class="pinned-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+          </div>
+          <div class="pinned-copy">
+            <span class="pinned-kicker">Pinned Announcement · Important</span>
+            <h2 id="pinned-title">Greenbelt Riverfront Drive check-in starts 15 minutes early</h2>
+            <p id="pinned-body">Municipal recycling pickup has been confirmed for 10:00 AM sharp at the West Bend Trailhead gate. Please arrive by 7:15 AM for glove distribution.</p>
+          </div>
+          <a href="campaign-details.html?id=camp-riverfront" class="btn btn-sm pinned-cta">View campaign</a>
+        </section>
+
+        <!-- Summary & Preferences Split -->
+        <div class="notif-layout">
+          <!-- Main Notification Feed -->
+          <section class="panel notif-feed-panel" aria-labelledby="feed-heading">
+            <div class="notif-toolbar">
+              <div>
+                <h2 id="feed-heading">Activity Feed</h2>
+                <p id="feed-summary">3 unread notifications</p>
+              </div>
+              <div class="filter-pills" role="tablist" aria-label="Filter notifications">
+                <button class="pill active" type="button" data-n-filter="all" role="tab" aria-selected="true">All</button>
+                <button class="pill" type="button" data-n-filter="unread" role="tab" aria-selected="false">Unread</button>
+                <button class="pill" type="button" data-n-filter="campaign" role="tab" aria-selected="false">Campaigns</button>
+                <button class="pill" type="button" data-n-filter="urgent" role="tab" aria-selected="false">Important</button>
+                <button class="pill" type="button" data-n-filter="task" role="tab" aria-selected="false">Tasks</button>
+              </div>
+            </div>
+
+            <ul class="notif-list" id="notif-list"></ul>
+
+            <div class="notif-empty" id="notif-empty" hidden>
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              </div>
+              <h3>You’re all caught up</h3>
+              <p>No notifications match this filter right now.</p>
+            </div>
+          </section>
+
+          <!-- Right Panel: Summary + Preferences -->
+          <aside class="notif-aside" aria-label="Notification summary and preferences">
+            <div class="panel">
+              <h3>Overview</h3>
+              <div class="notif-stats">
+                <div class="n-stat-box">
+                  <strong id="ns-unread">0</strong>
+                  <span>Unread</span>
+                </div>
+                <div class="n-stat-box">
+                  <strong id="ns-important">0</strong>
+                  <span>Important</span>
+                </div>
+                <div class="n-stat-box">
+                  <strong id="ns-total">0</strong>
+                  <span>Total</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Alert Preferences</h3>
+              <p class="panel-sub-sm">Choose which updates you want highlighted.</p>
+              <div class="pref-list">
+                <label class="pref-row">
+                  <span>
+                    <strong>New campaign announcements</strong>
+                    <small>Alerts when a new drive launches</small>
+                  </span>
+                  <input type="checkbox" id="pref-campaigns" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+                <label class="pref-row">
+                  <span>
+                    <strong>Urgent schedule &amp; weather</strong>
+                    <small>Time changes and safety notices</small>
+                  </span>
+                  <input type="checkbox" id="pref-urgent" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+                <label class="pref-row">
+                  <span>
+                    <strong>Task &amp; volunteer updates</strong>
+                    <small>Assignments and completion alerts</small>
+                  </span>
+                  <input type="checkbox" id="pref-tasks" checked />
+                  <span class="switch-track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Post Announcement Modal -->
+  <div class="modal-backdrop" id="announce-modal" role="dialog" aria-modal="true" aria-labelledby="announce-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">Broadcast</span>
+          <h2 id="announce-modal-title">Post campaign announcement</h2>
+        </div>
+        <button class="icon-close" type="button" id="close-announce-modal" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="announce-form" class="modal-form" novalidate>
+        <div class="field">
+          <label for="an-title">Headline</label>
+          <input id="an-title" name="title" type="text" placeholder="e.g., Extra gloves available at Marina Shore" maxlength="80" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="an-type">Category</label>
+            <select id="an-type" name="type">
+              <option value="campaign">Campaign announcement</option>
+              <option value="urgent">Important update</option>
+              <option value="task">Task update</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="an-campaign">Related campaign</label>
+            <select id="an-campaign" name="campaign">
+              <option value="Greenbelt Riverfront Drive">Greenbelt Riverfront Drive</option>
+              <option value="Marina Shore Dawn Cleanup">Marina Shore Dawn Cleanup</option>
+              <option value="Maplewood Park Restoration">Maplewood Park Restoration</option>
+              <option value="All campaigns">All campaigns</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="an-message">Message</label>
+          <textarea id="an-message" name="message" rows="3" maxlength="260" placeholder="Write a clear update for volunteers and zone leads..." required style="padding:11px 13px;border-radius:12px;border:1px solid var(--border-strong);font:inherit;resize:vertical;"></textarea>
+        </div>
+        <p class="form-error" id="an-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" type="button" id="cancel-announce-modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Publish announcement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="notifications.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>

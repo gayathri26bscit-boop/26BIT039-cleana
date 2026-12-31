@@ -1,0 +1,14 @@
+# Android build outputs & secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/.cxx/
+android-app/captures/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db

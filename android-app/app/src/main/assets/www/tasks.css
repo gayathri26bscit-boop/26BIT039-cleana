@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Cleana — Task Assignment Page
+   Shares design tokens with styles.css and dashboard.css
+   ========================================================================== */
+
+.ta-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.9fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.ta-alert {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.ta-alert[hidden] {
+  display: none;
+}
+
+.ta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ta-row-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.ta-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ta-field label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.req {
+  color: var(--brand-600);
+}
+.ta-field input,
+.ta-field select,
+.ta-field textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-white);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.ta-field input,
+.ta-field select {
+  height: 44px;
+  padding: 0 13px;
+}
+.ta-field textarea {
+  padding: 10px 13px;
+  resize: vertical;
+  min-height: 66px;
+  line-height: 1.5;
+}
+.ta-field input:focus,
+.ta-field select:focus,
+.ta-field textarea:focus {
+  outline: none;
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px rgba(21, 127, 71, 0.11);
+}
+
+/* Quick Template Chips */
+.quick-templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.tpl-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-mint);
+  color: var(--brand-700);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tpl-chip:hover {
+  background: var(--brand-100);
+  border-color: var(--brand-600);
+}
+
+.ta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Workload List */
+.workload-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wl-item {
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: var(--bg-mint);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wl-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wl-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-600);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.wl-avatar.alt {
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+.wl-info {
+  flex: 1;
+  min-width: 0;
+}
+.wl-info strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wl-info span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-400);
+}
+.wl-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brand-700);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.wl-pick-btn {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--brand-700);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wl-pick-btn:hover {
+  background: var(--brand-100);
+  border-color: var(--brand-600);
+}
+.wl-bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sage);
+  overflow: hidden;
+}
+.wl-bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--brand-600), var(--brand-500));
+  transition: width 0.35s var(--ease);
+}
+
+/* Assigned Activities Table */
+.ta-table-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.ta-table-head h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.ta-table-head p {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  color: var(--ink-400);
+}
+
+.ta-filters-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.vm-select {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-mint);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  outline: none;
+  cursor: pointer;
+}
+.vm-select:focus {
+  border-color: var(--brand-600);
+}
+.vm-result-count {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.ta-table {
+  min-width: 820px;
+}
+.ta-row-done td {
+  background: #f8fcf9;
+}
+.ta-task-title {
+  display: block;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+.ta-row-done .ta-task-title {
+  color: var(--ink-400);
+  text-decoration: line-through;
+  text-decoration-color: var(--brand-500);
+}
+.ta-task-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.77rem;
+  color: var(--ink-400);
+}
+.ta-zone-badge {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--brand-700);
+}
+
+.inline-assignee {
+  height: 34px;
+  max-width: 170px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+.inline-assignee:focus {
+  outline: none;
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px rgba(21, 127, 71, 0.1);
+}
+
+@media (max-width: 1120px) {
+  .ta-top-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ta-row,
+  .ta-row-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vm-result-count {
+    margin-left: 0;
+  }
+}

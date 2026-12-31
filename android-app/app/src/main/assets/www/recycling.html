@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recycling Awareness &amp; Waste Segregation — Cleana</title>
+  <meta name="description" content="Learn waste segregation rules, explore color-coded bin illustrations, check where everyday items belong, and take a quick recycling quiz on Cleana." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="recycling.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="rec-body">
+  <a class="skip-link" href="#rec-main">Skip to recycling guide</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="recycling.html" class="nav-active" aria-current="page">Recycling Guide</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="rec-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="rec-main" id="rec-main">
+    <!-- Hero with Custom Eco Illustration -->
+    <section class="rec-hero">
+      <div class="container rec-hero-grid">
+        <div class="rec-hero-copy">
+          <span class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            Clean sorting starts before pickup
+          </span>
+          <h1>Sort smarter, recycle more, waste less.</h1>
+          <p>Proper waste segregation turns every cleanup drive into real impact. Learn which bin each material belongs in so recycling partners can recover up to 90% of collected waste.</p>
+          <div class="rec-hero-actions">
+            <a href="#bins-guide" class="btn btn-primary btn-lg">Explore waste bins</a>
+            <a href="#sorting-lookup" class="btn btn-outline btn-lg">Item lookup tool</a>
+          </div>
+        </div>
+
+        <!-- Custom Vector Recycling Trio Illustration -->
+        <div class="rec-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 460 320" fill="none" class="hero-svg">
+            <rect width="460" height="320" rx="28" fill="#EAF4EC" />
+            <circle cx="388" cy="70" r="46" fill="#D5EDDC" />
+            <circle cx="72" cy="252" r="56" fill="#DCEFE2" />
+            <path d="M40 264 H420" stroke="#B7DBC2" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Left Bin: Organic -->
+            <g transform="translate(66, 108)">
+              <rect x="6" y="0" width="84" height="16" rx="8" fill="#157F47" />
+              <rect x="14" y="16" width="68" height="134" rx="14" fill="#209E58" />
+              <path d="M14 36 H82" stroke="#157F47" stroke-width="4" />
+              <circle cx="48" cy="84" r="22" fill="#FFFFFF" fill-opacity="0.22" />
+              <path d="M36 93 C36 78, 46 68, 60 67 C59 82, 49 92, 36 93 Z" fill="#FFFFFF" />
+              <path d="M38 92 C44 84, 50 78, 56 74" stroke="#209E58" stroke-width="2.5" stroke-linecap="round" />
+              <text x="48" y="132" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">ORGANIC</text>
+            </g>
+
+            <!-- Center Bin: Recyclables -->
+            <g transform="translate(180, 82)">
+              <rect x="6" y="0" width="92" height="18" rx="9" fill="#0F6337" />
+              <rect x="14" y="18" width="76" height="158" rx="15" fill="#157F47" />
+              <path d="M14 40 H90" stroke="#0F6337" stroke-width="4" />
+              <circle cx="52" cy="94" r="25" fill="#FFFFFF" fill-opacity="0.18" />
+              <path d="M40 100 L52 79 L64 100 Z" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" fill="none" />
+              <path d="M47 100 H57" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+              <text x="52" y="152" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">RECYCLE</text>
+            </g>
+
+            <!-- Right Bin: General / Hazard -->
+            <g transform="translate(302, 114)">
+              <rect x="6" y="0" width="84" height="16" rx="8" fill="#0D2818" />
+              <rect x="14" y="16" width="68" height="128" rx="14" fill="#193A27" />
+              <path d="M14 36 H82" stroke="#0D2818" stroke-width="4" />
+              <circle cx="48" cy="82" r="21" fill="#FFFFFF" fill-opacity="0.14" />
+              <path d="M48 69 V86" stroke="#7EE3A6" stroke-width="4" stroke-linecap="round" />
+              <circle cx="48" cy="94" r="2.6" fill="#7EE3A6" />
+              <text x="48" y="128" text-anchor="middle" fill="#DCEFE3" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800">GENERAL</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Segregation Bin Cards -->
+    <section class="rec-section" id="bins-guide">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-kicker">Waste segregation guide</span>
+          <h2>Four streams for cleaner recycling</h2>
+          <p class="section-sub">Keep items separated at the source so clean plastics, paper, glass, and compostables never end up contaminated.</p>
+        </div>
+
+        <div class="bins-grid">
+          <!-- Organic Bin -->
+          <article class="bin-card">
+            <div class="bin-illust ill-organic" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="48" fill="#DFF4E7" />
+                <path d="M36 86 C36 52, 58 32, 86 30 C84 62, 64 84, 36 86 Z" fill="#209E58" />
+                <path d="M39 83 C52 67, 65 55, 79 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+                <circle cx="34" cy="40" r="6" fill="#74C69D" />
+                <circle cx="88" cy="80" r="5" fill="#74C69D" />
+              </svg>
+            </div>
+            <span class="bin-tag tag-organic">Green Bin · Wet / Organic</span>
+            <h3>Compostable Waste</h3>
+            <p class="bin-desc">Breaks down naturally into nutrient-rich soil compost for parks and community planters.</p>
+            <ul class="bin-examples">
+              <li>Fruit &amp; vegetable peels</li>
+              <li>Coffee grounds &amp; tea leaves</li>
+              <li>Dry garden leaves &amp; twigs</li>
+              <li>Eggshells &amp; food leftovers</li>
+            </ul>
+          </article>
+
+          <!-- Dry Recyclables Bin -->
+          <article class="bin-card">
+            <div class="bin-illust ill-recycle" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="48" fill="#D4F0DE" />
+                <rect x="44" y="34" width="32" height="54" rx="8" fill="#157F47" />
+                <rect x="52" y="26" width="16" height="9" rx="3" fill="#0F6337" />
+                <rect x="48" y="51" width="24" height="16" rx="4" fill="#FFFFFF" fill-opacity="0.88" />
+                <path d="M55 59 H65" stroke="#157F47" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="bin-tag tag-recycle">White Bin · Dry Recyclables</span>
+            <h3>Plastic, Paper &amp; Card</h3>
+            <p class="bin-desc">Rinse lightly and keep dry before bagging so paper fibers and PET plastics stay reusable.</p>
+            <ul class="bin-examples">
+              <li>Clean PET water bottles</li>
+              <li>Flattened cardboard cartons</li>
+              <li>Newspapers &amp; office paper</li>
+              <li>HDPE detergent &amp; milk jugs</li>
+            </ul>
+          </article>
+
+          <!-- Glass & Metal Bin -->
+          <article class="bin-card">
+            <div class="bin-illust ill-glass" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="48" fill="#EAF4EC" />
+                <rect x="35" y="42" width="28" height="44" rx="7" fill="#4BA776" />
+                <rect x="41" y="36" width="16" height="6" rx="2" fill="#157F47" />
+                <rect x="65" y="50" width="22" height="36" rx="6" fill="#0F6337" />
+                <ellipse cx="76" cy="50" rx="11" ry="4" fill="#A9DBC0" />
+              </svg>
+            </div>
+            <span class="bin-tag tag-glass">Teal Bin · Glass &amp; Metal</span>
+            <h3>Bottles, Jars &amp; Cans</h3>
+            <p class="bin-desc">Metals and glass can be recycled endlessly without losing purity or strength.</p>
+            <ul class="bin-examples">
+              <li>Aluminum soda &amp; drink cans</li>
+              <li>Clean glass jars &amp; bottles</li>
+              <li>Steel food tins (rinsed)</li>
+              <li>Clean aluminum foil sheets</li>
+            </ul>
+          </article>
+
+          <!-- General & Hazardous Bin -->
+          <article class="bin-card">
+            <div class="bin-illust ill-general" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="48" fill="#E3ECE6" />
+                <path d="M60 30 L88 80 H32 Z" fill="#0D2818" />
+                <path d="M60 47 V64" stroke="#7EE3A6" stroke-width="5" stroke-linecap="round" />
+                <circle cx="60" cy="72" r="3" fill="#7EE3A6" />
+              </svg>
+            </div>
+            <span class="bin-tag tag-general">Dark Bin · General &amp; Hazard</span>
+            <h3>Non-Recyclable &amp; E-Waste</h3>
+            <p class="bin-desc">Keep sharp, soiled, or toxic items separated safely away from volunteer sorting hands.</p>
+            <ul class="bin-examples">
+              <li>Used batteries &amp; bulbs</li>
+              <li>Grease-soaked wrappers</li>
+              <li>Broken ceramics or glass</li>
+              <li>Sanitary &amp; medical waste</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive "Where does it go?" Lookup -->
+    <section class="rec-section rec-section-mint" id="sorting-lookup">
+      <div class="container">
+        <div class="lookup-card">
+          <div class="lookup-copy">
+            <span class="section-kicker">Interactive tool</span>
+            <h2>Where does it go?</h2>
+            <p>Type an everyday item or pick a chip below to immediately check which waste stream it belongs in.</p>
+            <div class="lookup-input-row">
+              <input type="search" id="lookup-input" placeholder="Try: banana peel, pizza box, battery, glass jar..." autocomplete="off" />
+              <button type="button" class="btn btn-primary" id="lookup-btn">Check bin</button>
+            </div>
+            <div class="lookup-chips" aria-label="Common items">
+              <button type="button" class="lk-chip" data-item="Banana peel">Banana peel</button>
+              <button type="button" class="lk-chip" data-item="PET water bottle">PET bottle</button>
+              <button type="button" class="lk-chip" data-item="Soda can">Soda can</button>
+              <button type="button" class="lk-chip" data-item="Pizza box">Pizza box</button>
+              <button type="button" class="lk-chip" data-item="AA battery">AA battery</button>
+              <button type="button" class="lk-chip" data-item="Glass jar">Glass jar</button>
+              <button type="button" class="lk-chip" data-item="Cardboard box">Cardboard box</button>
+              <button type="button" class="lk-chip" data-item="Coffee grounds">Coffee grounds</button>
+            </div>
+          </div>
+
+          <div class="lookup-result" id="lookup-result" aria-live="polite">
+            <span class="badge badge-soft" id="lr-bin">Pick an item</span>
+            <h3 id="lr-item">Check any item above</h3>
+            <p id="lr-tip">Properly rinsing containers and flattening cardboard helps recycling partners process materials faster and cleaner.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The 3 R's & Do's/Don'ts -->
+    <section class="rec-section">
+      <div class="container">
+        <div class="section-head-center">
+          <span class="section-kicker">Core habits</span>
+          <h2>Follow the 3 R’s every day</h2>
+          <p class="section-sub">The cleanest waste is the waste never created in the first place.</p>
+        </div>
+
+        <div class="rrr-grid">
+          <article class="rrr-card">
+            <span class="rrr-num">01</span>
+            <h3>Reduce</h3>
+            <p>Carry a reusable bottle, refuse single-use cutlery, and choose minimal packaging whenever possible.</p>
+          </article>
+          <article class="rrr-card">
+            <span class="rrr-num">02</span>
+            <h3>Reuse</h3>
+            <p>Repurpose sturdy glass jars for pantry storage, swap tote bags on cleanup drives, and repair before tossing.</p>
+          </article>
+          <article class="rrr-card">
+            <span class="rrr-num">03</span>
+            <h3>Recycle</h3>
+            <p>Rinse, dry, flatten, and sort recyclables into the right bin so materials keep circulating.</p>
+          </article>
+        </div>
+
+        <div class="dodont-grid">
+          <div class="dd-card dd-do">
+            <h3>Do during cleanup drives</h3>
+            <ul>
+              <li>Empty liquids and shake dry before bagging plastics.</li>
+              <li>Flatten cardboard cartons to save truck space.</li>
+              <li>Wear protective gloves when handling glass or metal.</li>
+              <li>Keep hazardous batteries in a separate labeled pouch.</li>
+            </ul>
+          </div>
+          <div class="dd-card dd-dont">
+            <h3>Don’t mix into recycling</h3>
+            <ul>
+              <li>Greasy food-stained pizza boxes or paper napkins.</li>
+              <li>Wet food scraps touching clean paper or cardboard.</li>
+              <li>Soft plastic cling wrap mixed with rigid PET bottles.</li>
+              <li>Broken mirrors, ceramics, or sharp rusty needles.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Sorting Quiz -->
+    <section class="rec-section rec-section-mint">
+      <div class="container">
+        <div class="quiz-card">
+          <div class="quiz-head">
+            <div>
+              <span class="section-kicker">Quick challenge</span>
+              <h2>Test your sorting skills</h2>
+              <p>Answer 3 fast questions to get drive-day ready.</p>
+            </div>
+            <span class="badge badge-soft" id="quiz-score-badge">Score: 0 / 3</span>
+          </div>
+          <div id="quiz-body"></div>
+          <div class="quiz-foot">
+            <button type="button" class="btn btn-outline btn-sm" id="quiz-restart-btn" hidden>Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="margin-top:0;border-top:0;">
+      <span>© 2026 Cleana. Built for cleaner, greener communities.</span>
+      <div class="footer-meta-links">
+        <a href="campaigns.html">Campaigns</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="index.html">Homepage</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="recycling.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>

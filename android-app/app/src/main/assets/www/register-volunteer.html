@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Registration — Cleana</title>
+  <meta name="description" content="Register as a Cleana community cleanup volunteer with your name, email, phone number, and address." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="register-volunteer.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="vol-body">
+  <a class="skip-link" href="#vol-main">Skip to registration form</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="register-campaign.html">Register campaign</a>
+        <a href="register-volunteer.html" class="nav-active" aria-current="page">Volunteer</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="vol-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="vol-main" id="vol-main">
+    <div class="container">
+      <div class="vol-intro">
+        <a href="index.html#campaigns" class="vol-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Back to campaigns
+        </a>
+        <h1>Volunteer registration</h1>
+        <p>Sign up in under a minute. We’ll share check-in details, safety reminders, and zone assignments before drive day.</p>
+      </div>
+
+      <div class="vol-grid">
+        <!-- Left: Volunteer Form Card -->
+        <section class="vol-card" aria-labelledby="vol-form-title">
+          <!-- Confirmation State -->
+          <div class="vol-success" id="vol-success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2>You’re registered!</h2>
+            <p>Thank you for stepping up, <strong id="success-vol-name">Volunteer</strong>. We look forward to seeing you on drive day.</p>
+            <div class="success-summary" id="success-vol-summary"></div>
+            <div class="success-actions">
+              <a href="volunteers.html" class="btn btn-primary">Volunteer directory</a>
+              <a href="dashboard.html" class="btn btn-outline">Open dashboard</a>
+              <button type="button" class="btn btn-ghost" id="vol-another-btn">Register another volunteer</button>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="vol-form" novalidate>
+            <div class="vol-card-head">
+              <span class="section-kicker">Volunteer details</span>
+              <h2 id="vol-form-title">Join the next neighborhood cleanup</h2>
+            </div>
+
+            <div class="vol-alert" id="vol-alert" role="alert" hidden></div>
+
+            <div class="vol-fields">
+              <!-- Full Name -->
+              <div class="vol-field">
+                <label for="vol-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <div class="vol-input-wrap">
+                  <svg class="vol-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                  <input id="vol-name" name="name" type="text" autocomplete="name" placeholder="e.g., Priya Sharma" maxlength="60" required />
+                </div>
+              </div>
+
+              <!-- Email & Phone Number -->
+              <div class="vol-row">
+                <div class="vol-field">
+                  <label for="vol-email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <div class="vol-input-wrap">
+                    <svg class="vol-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    <input id="vol-email" name="email" type="email" autocomplete="email" placeholder="priya@example.com" required />
+                  </div>
+                </div>
+
+                <div class="vol-field">
+                  <label for="vol-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+                  <div class="vol-input-wrap">
+                    <svg class="vol-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <input id="vol-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="20" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div class="vol-field">
+                <div class="vol-label-row">
+                  <label for="vol-address">Address <span class="req" aria-hidden="true">*</span></label>
+                  <span class="char-count" id="addr-count">0 / 200</span>
+                </div>
+                <textarea id="vol-address" name="address" rows="3" autocomplete="street-address" maxlength="200" placeholder="House/Street address, neighborhood, city, and postal code..." required></textarea>
+              </div>
+
+              <!-- Campaign & Availability -->
+              <div class="vol-row">
+                <div class="vol-field">
+                  <label for="vol-campaign">Preferred campaign</label>
+                  <select id="vol-campaign" name="campaign"></select>
+                </div>
+
+                <div class="vol-field">
+                  <label for="vol-availability">Availability</label>
+                  <select id="vol-availability" name="availability">
+                    <option value="Weekends">Weekends</option>
+                    <option value="Early mornings">Early mornings</option>
+                    <option value="Flexible">Flexible schedule</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="vol-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Register as volunteer
+              </button>
+              <button type="reset" class="btn btn-outline btn-lg">Clear form</button>
+            </div>
+            <p class="vol-note">Your contact details are stored locally in this browser demo and used only to simulate volunteer registration.</p>
+          </form>
+        </section>
+
+        <!-- Right: Visual Card & Recent Volunteers Roster -->
+        <aside class="vol-sidebar" aria-label="Volunteer community highlights">
+          <div class="vol-photo-card">
+            <img src="assets/campaign-beach.jpg" alt="Volunteers collecting recyclables along a sunny shoreline" onerror="this.onerror=null;this.src='assets/hero-cleanup.jpg';" />
+            <div class="vol-photo-overlay">
+              <span class="badge badge-white">All supplies provided</span>
+              <h3>Show up comfortably—we pack the gear.</h3>
+              <p>Reusable gloves, biodegradable sorting bags, litter grabbers, and chilled refill water are waiting at check-in.</p>
+            </div>
+          </div>
+
+          <section class="roster-card" aria-labelledby="roster-title">
+            <div class="roster-head">
+              <div>
+                <h3 id="roster-title">Recent volunteers</h3>
+                <p>Latest signups across active drives</p>
+              </div>
+              <span class="badge badge-soft" id="roster-count">0 joined</span>
+            </div>
+            <ul class="roster-list" id="roster-list"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="register-volunteer.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>

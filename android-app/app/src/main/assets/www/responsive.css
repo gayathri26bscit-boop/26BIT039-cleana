@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Cleana — Unified Responsive Layer (Smartphones · Tablets · Laptops)
+   Loaded after page-specific styles for consistent cross-device polish
+   ========================================================================== */
+
+/* Prevent stray horizontal overflow on every viewport */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Smooth touch scrolling for tables & pill rows */
+.table-wrap,
+.filter-pills,
+.seg-tabs,
+.quick-chips {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================================================
+   Auto-Injected Mobile Menu Button & Slide-Down Drawer (Public Pages)
+   ========================================================================== */
+.r-menu-btn {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-white);
+  color: var(--ink-900);
+  padding: 10px 9px;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.r-menu-btn:hover {
+  border-color: var(--brand-600);
+  background: var(--bg-mint);
+}
+.r-menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink-900);
+  transition: transform 0.22s var(--ease), opacity 0.18s ease;
+}
+.r-menu-btn[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.r-menu-btn[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.r-menu-btn[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.r-mobile-drawer {
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(14px);
+  padding: 14px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 12px 28px rgba(13, 40, 24, 0.09);
+  animation: rSlideDown 0.22s var(--ease);
+}
+.r-mobile-drawer[hidden] {
+  display: none;
+}
+.r-mobile-drawer a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.r-mobile-drawer a:hover,
+.r-mobile-drawer a.nav-active,
+.r-mobile-drawer a[aria-current="page"] {
+  background: var(--brand-100);
+  color: var(--brand-700);
+}
+.r-drawer-cta {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.r-drawer-cta a {
+  justify-content: center;
+  min-height: 44px;
+}
+
+@keyframes rSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Sticky Mobile Bottom Navigation Bar (Smartphones <= 768px)
+   ========================================================================== */
+.r-bottom-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   Tablet Viewport (769px – 1080px)
+   ========================================================================== */
+@media (max-width: 1080px) and (min-width: 769px) {
+  .container {
+    width: min(100% - 36px, var(--container));
+  }
+  .nav-links {
+    gap: 18px;
+  }
+  .nav-links a {
+    font-size: 0.88rem;
+  }
+  .dash-layout {
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+  .dash-main {
+    padding: 22px 20px 36px;
+  }
+  .dash-topbar {
+    padding: 16px 20px;
+  }
+  .kpi-value {
+    font-size: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Smartphone & Small Tablet Viewport (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 28px, var(--container));
+  }
+
+  /* Show clean injected hamburger button & hide crowded desktop links */
+  .site-header .nav-inner {
+    height: 66px;
+    gap: 12px;
+  }
+  .site-header .nav-links,
+  .site-header .nav-actions {
+    display: none;
+  }
+  .r-menu-btn {
+    display: flex;
+  }
+
+  /* Avoid sticky bottom bar overlapping content or toasts */
+  body.has-bottom-nav {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-bottom-nav .toast-region {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    left: 14px;
+  }
+  body.has-bottom-nav .toast {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Smooth Bottom Navigation Bar */
+  .r-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 120;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(13, 40, 24, 0.08);
+  }
+  .rbn-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    border-radius: 12px;
+    color: var(--ink-400);
+    font-size: 0.67rem;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 0.16s ease, background-color 0.16s ease;
+  }
+  .rbn-item svg {
+    width: 20px;
+    height: 20px;
+  }
+  .rbn-item.active {
+    color: var(--brand-700);
+    background: var(--brand-100);
+    font-weight: 700;
+  }
+
+  /* Comfortable touch targets & prevent iOS Safari zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="search"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Smooth horizontal scroll pill rails without ugly scrollbars */
+  .filter-pills,
+  .seg-tabs,
+  .quick-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-pills::-webkit-scrollbar,
+  .seg-tabs::-webkit-scrollbar,
+  .quick-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-pills .pill,
+  .seg-tabs .seg-tab,
+  .quick-chips .q-chip {
+    flex-shrink: 0;
+  }
+
+  /* Dashboard topbar breathing room */
+  .dash-topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .topbar-left h1 {
+    font-size: 1.2rem;
+  }
+  .topbar-sub {
+    font-size: 0.78rem;
+  }
+  .dash-main {
+    padding: 14px 14px 28px;
+    gap: 14px;
+  }
+
+  /* Crisp full-width modals acting like bottom sheets on mobile */
+  .modal-backdrop {
+    padding: 12px;
+    align-items: end;
+  }
+  .modal-panel,
+  .modal-panel-wide,
+  .lb-panel {
+    width: 100%;
+    max-height: 88vh;
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+}
+
+/* Extra-small smartphones (<= 380px) */
+@media (max-width: 380px) {
+  .rbn-item {
+    font-size: 0.62rem;
+  }
+  .r-drawer-cta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Global Navbar Notification Bell & Hub Icon */
+.r-nav-icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--ink-700);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+.r-nav-icon-btn:hover {
+  border-color: var(--brand-600);
+  background: var(--bg-mint);
+  color: var(--brand-700);
+}
+.r-bell-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-600);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified Dashboard Sidebar Consistency */
+.dash-sidebar .sidebar-nav {
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+.dash-sidebar .side-link {
+  padding: 8.5px 12px;
+  font-size: 0.87rem;
+}

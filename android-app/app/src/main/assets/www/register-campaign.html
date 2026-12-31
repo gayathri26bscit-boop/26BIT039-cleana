@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register a Campaign — Cleana</title>
+  <meta name="description" content="Register a new community cleanup campaign with name, date, time, location, and description on Cleana." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="register-campaign.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="reg-body">
+  <a class="skip-link" href="#reg-main">Skip to registration form</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="register-campaign.html" class="nav-active" aria-current="page">Register campaign</a>
+        <a href="register-volunteer.html">Volunteer</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="reg-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="reg-main" id="reg-main">
+    <div class="container">
+      <!-- Intro Header -->
+      <div class="reg-intro">
+        <a href="dashboard.html" class="reg-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Back to dashboard
+        </a>
+        <h1>Register a cleanup campaign</h1>
+        <p>Add your drive details below. Published campaigns appear immediately on the Cleana homepage and organizer dashboard.</p>
+      </div>
+
+      <div class="reg-grid">
+        <!-- Left: Registration Form Card -->
+        <section class="reg-card" aria-labelledby="form-card-title">
+          <!-- Success View (shown after submit) -->
+          <div class="reg-success" id="reg-success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2>Campaign registered!</h2>
+            <p><strong id="success-camp-name">Your drive</strong> is now live and open for volunteer signups.</p>
+            <div class="success-summary" id="success-summary"></div>
+            <div class="success-actions">
+              <a href="dashboard.html" class="btn btn-primary">View in dashboard</a>
+              <a href="index.html#campaigns" class="btn btn-outline">See on homepage</a>
+              <button type="button" class="btn btn-ghost" id="register-another-btn">Register another campaign</button>
+            </div>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="reg-form" novalidate>
+            <div class="reg-card-head">
+              <span class="section-kicker">Campaign details</span>
+              <h2 id="form-card-title">Tell volunteers what to expect</h2>
+            </div>
+
+            <div class="reg-alert" id="reg-alert" role="alert" hidden></div>
+
+            <div class="reg-fields">
+              <!-- Campaign Name -->
+              <div class="reg-field">
+                <label for="reg-name">Campaign name <span class="req" aria-hidden="true">*</span></label>
+                <div class="reg-input-wrap">
+                  <svg class="reg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <input id="reg-name" name="name" type="text" placeholder="e.g., Riverside Morning Cleanup Drive" maxlength="64" required />
+                </div>
+              </div>
+
+              <!-- Date & Time -->
+              <div class="reg-row">
+                <div class="reg-field">
+                  <label for="reg-date">Date <span class="req" aria-hidden="true">*</span></label>
+                  <div class="reg-input-wrap">
+                    <svg class="reg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    <input id="reg-date" name="date" type="date" required />
+                  </div>
+                </div>
+
+                <div class="reg-field">
+                  <label for="reg-time">Time <span class="req" aria-hidden="true">*</span></label>
+                  <div class="reg-input-wrap">
+                    <svg class="reg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                    <input id="reg-time" name="time" type="time" value="07:30" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="reg-field">
+                <label for="reg-location">Location <span class="req" aria-hidden="true">*</span></label>
+                <div class="reg-input-wrap">
+                  <svg class="reg-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <input id="reg-location" name="location" type="text" placeholder="e.g., West Gate Trailhead, Greenbelt Park" maxlength="80" required />
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="reg-field">
+                <div class="reg-label-row">
+                  <label for="reg-description">Description <span class="req" aria-hidden="true">*</span></label>
+                  <span class="char-count" id="char-count">0 / 320</span>
+                </div>
+                <textarea id="reg-description" name="description" rows="4" maxlength="320" placeholder="Share cleanup focus areas, what volunteers should bring, recycling plan, and parking or check-in instructions..." required></textarea>
+              </div>
+
+              <!-- Optional Helpful Details -->
+              <div class="reg-row reg-row-3">
+                <div class="reg-field">
+                  <label for="reg-category">Category</label>
+                  <select id="reg-category" name="category">
+                    <option value="Parks">Parks</option>
+                    <option value="Beaches">Beaches</option>
+                    <option value="Rivers">Rivers</option>
+                    <option value="Streets">Streets</option>
+                  </select>
+                </div>
+
+                <div class="reg-field">
+                  <label for="reg-goal">Volunteer target</label>
+                  <input id="reg-goal" name="goal" type="number" min="5" max="500" value="30" />
+                </div>
+
+                <div class="reg-field">
+                  <label for="reg-organizer">Organizer</label>
+                  <input id="reg-organizer" name="organizer" type="text" placeholder="Your name or group" maxlength="45" />
+                </div>
+              </div>
+            </div>
+
+            <div class="reg-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Register campaign
+              </button>
+              <button type="reset" class="btn btn-outline btn-lg" id="reg-reset-btn">Clear form</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Live Preview Card & Quick Tips -->
+        <aside class="reg-sidebar" aria-label="Live campaign preview">
+          <div class="preview-header">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Live card preview</span>
+          </div>
+
+          <article class="campaign-card preview-card">
+            <div class="card-media">
+              <img id="prev-img" src="assets/hero-cleanup.jpg" alt="Selected cleanup category preview" />
+              <div class="card-media-badges">
+                <span class="badge badge-white" id="prev-category">Parks</span>
+                <span class="badge badge-soft">Open</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <span class="card-date" id="prev-datetime">Upcoming · 7:30 AM</span>
+              <h3 class="prev-title" id="prev-title">Your Campaign Name</h3>
+              <div class="card-location">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="prev-location">Meeting point location</span>
+              </div>
+              <p class="prev-desc" id="prev-desc">Your campaign description will appear here as volunteers review drive details and supplies.</p>
+              <div class="card-meta-line">
+                <span id="prev-organizer">By Cleana Organizer</span>
+                <span>Target: <strong id="prev-goal">30</strong> volunteers</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill" style="width: 10%;"></span>
+              </div>
+            </div>
+          </article>
+
+          <div class="tips-card">
+            <h3>Checklist for great turnout</h3>
+            <ul>
+              <li>
+                <span class="tip-check" aria-hidden="true"></span>
+                <span>Name a clear landmark like a gate, pavilion, or pier for the meeting point.</span>
+              </li>
+              <li>
+                <span class="tip-check" aria-hidden="true"></span>
+                <span>Mention whether gloves, bags, and refill water will be supplied on-site.</span>
+              </li>
+              <li>
+                <span class="tip-check" aria-hidden="true"></span>
+                <span>Early morning slots (7:00–9:00 AM) typically see the highest volunteer turnout.</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="register-campaign.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>
