@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Campaigns — Cleana</title>
+  <meta name="description" content="Search and discover Cleana community cleanup campaigns by name, date, and location." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="search.css" />
+</head>
+<body class="srch-body">
+  <a class="skip-link" href="#search-main">Skip to search</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="search.html" class="nav-active" aria-current="page">Search</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="srch-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="srch-main" id="search-main">
+    <div class="container">
+      <!-- Search Hero Console -->
+      <section class="srch-hero" aria-label="Search cleanup campaigns">
+        <div class="srch-hero-head">
+          <span class="section-kicker">Find a drive</span>
+          <h1>Search cleanup campaigns</h1>
+          <p>Filter community drives by <strong>campaign name</strong>, <strong>date</strong>, and <strong>location</strong> to find the right cleanup near you.</p>
+        </div>
+
+        <form class="srch-console" id="srch-form" role="search" novalidate>
+          <div class="srch-fields">
+            <!-- Name -->
+            <div class="srch-field">
+              <label for="srch-name">Campaign name</label>
+              <div class="srch-input-wrap">
+                <svg class="srch-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="srch-name" name="name" type="search" placeholder="e.g., Riverfront, Shore, Park..." autocomplete="off" />
+              </div>
+            </div>
+
+            <!-- Date -->
+            <div class="srch-field">
+              <label for="srch-date">Date</label>
+              <div class="srch-input-wrap">
+                <svg class="srch-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <input id="srch-date" name="date" type="date" aria-label="Filter by exact date" />
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="srch-field">
+              <label for="srch-location">Location</label>
+              <div class="srch-input-wrap">
+                <svg class="srch-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <input id="srch-location" name="location" type="search" placeholder="e.g., Greenbelt, Oakwood, Pier..." list="location-suggestions" autocomplete="off" />
+                <datalist id="location-suggestions"></datalist>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary srch-submit">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              Search
+            </button>
+          </div>
+
+          <div class="srch-quick-row">
+            <div class="quick-chips" aria-label="Quick search presets">
+              <span class="quick-lbl">Popular:</span>
+              <button type="button" class="q-chip" data-quick-cat="Rivers">Rivers</button>
+              <button type="button" class="q-chip" data-quick-cat="Beaches">Beaches</button>
+              <button type="button" class="q-chip" data-quick-cat="Parks">Parks</button>
+              <button type="button" class="q-chip" data-quick-cat="Streets">Streets</button>
+              <button type="button" class="q-chip" data-quick-loc="Oakwood">Oakwood</button>
+              <button type="button" class="q-chip" data-quick-loc="Greenbelt">Greenbelt</button>
+            </div>
+            <button type="button" class="clear-link" id="srch-clear-btn">Clear all filters</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Active Filter Bar & Sort -->
+      <section class="srch-results-head" aria-label="Search results header">
+        <div class="srch-meta-left">
+          <h2 id="srch-count-title">Showing 6 campaigns</h2>
+          <div class="active-tags" id="active-tags"></div>
+        </div>
+        <div class="srch-meta-right">
+          <select class="sort-select" id="srch-sort" aria-label="Sort search results">
+            <option value="soonest">Sort: Earliest date</option>
+            <option value="popular">Most volunteers</option>
+            <option value="spots">Most open spots</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Results Grid -->
+      <section aria-label="Matching cleanup campaigns">
+        <div class="srch-grid" id="srch-grid"></div>
+
+        <div class="empty-state" id="srch-empty" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>No campaigns match your search</h3>
+          <p>Try broadening the name, clearing the date filter, or searching another neighborhood.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="srch-empty-reset">Reset search</button>
+            <a href="register-campaign.html" class="btn btn-primary btn-sm">Host a campaign here</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="search.js"></script>
+</body>
+</html>
