@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College NSS Dashboard — Cleana</title>
+  <meta name="description" content="Separate college-wise NSS volunteer dashboard for KPRCAS and Coimbatore colleges participating in Cleana community cleanup campaigns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="college-dashboard.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="dash-body cd-body">
+  <a class="skip-link" href="#cd-main">Skip to college dashboard</a>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="dash-layout">
+    <!-- Shared Dashboard Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="College dashboard navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand" aria-label="Cleana home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+              <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">cleana</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-label">Coimbatore NSS</span>
+        <a href="colleges.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Colleges List
+        </a>
+        <a href="college-dashboard.html?college=kprcas" class="side-link active" id="side-active-college" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+          College Dashboard
+          <span class="side-count" id="side-college-vols">0</span>
+        </a>
+        <a href="campaigns.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Campaigns
+        </a>
+        <a href="volunteers.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          All Volunteers
+        </a>
+        <a href="attendance.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+          Attendance
+        </a>
+        <a href="dashboard.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Main Dashboard
+        </a>
+
+        <span class="sidebar-label sidebar-label-spaced">Quick Switch</span>
+        <div class="cd-side-switch" id="cd-side-switch" aria-label="Quick college switcher"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="auth.html" class="profile-chip" id="sidebar-profile">
+          <span class="profile-avatar" id="profile-avatar">NS</span>
+          <div class="profile-meta">
+            <strong id="profile-name">NSS Coordinator</strong>
+            <span id="profile-sub">Coimbatore Network</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="dash-content">
+      <!-- Top Bar -->
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="cd-topbar-title">KPRCAS NSS Dashboard</h1>
+            <p class="topbar-sub" id="cd-topbar-sub">Separate college-wise volunteer roster, campaigns &amp; service hours</p>
+          </div>
+        </div>
+
+        <div class="topbar-right cd-topbar-right">
+          <label class="cd-switcher-wrap" for="cd-college-select">
+            <span class="sr-only">Switch college dashboard</span>
+            <select id="cd-college-select" class="cd-select" aria-label="Switch Coimbatore college"></select>
+          </label>
+          <button type="button" class="btn btn-outline btn-sm" id="cd-export-btn">Export CSV</button>
+          <button type="button" class="btn btn-primary btn-sm" id="cd-open-reg">+ Register student</button>
+        </div>
+      </header>
+
+      <main class="dash-main cd-main" id="cd-main">
+        <!-- College Hero Banner -->
+        <section class="cd-hero" id="cd-hero" aria-label="Selected college overview">
+          <div class="cd-hero-copy">
+            <div class="cd-hero-badges">
+              <span class="cd-code-badge" id="cd-hero-code">KPRCAS</span>
+              <span class="eyebrow eyebrow-dark cd-rank-pill" id="cd-hero-rank">
+                <span class="live-dot" aria-hidden="true"></span>
+                #1 Lead Institution
+              </span>
+              <span class="cd-type-pill" id="cd-hero-type">Arts &amp; Science</span>
+            </div>
+            <h2 id="cd-hero-name">KPR College of Arts Science and Research</h2>
+            <p id="cd-hero-area">Uthupalayam, Avinashi Road · 3 active NSS units participating in Cleana community cleanup drives.</p>
+          </div>
+          <div class="cd-hero-actions">
+            <button type="button" class="btn cd-btn-white" id="cd-hero-reg-btn">+ Enroll NSS Student</button>
+            <a href="colleges.html" class="btn cd-btn-ghost">All 16 Colleges</a>
+          </div>
+        </section>
+
+        <!-- 4 College-Specific KPIs -->
+        <section class="cd-kpi-grid" aria-label="College NSS key metrics">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Registered NSS Volunteers</span>
+              <span class="kpi-icon kpi-green" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-val" id="cd-kpi-vols">0</strong>
+            <span class="kpi-sub" id="cd-kpi-vols-sub">Active in this college chapter</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Campaigns Joined</span>
+              <span class="kpi-icon kpi-sage" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-val" id="cd-kpi-drives">0</strong>
+            <span class="kpi-sub" id="cd-kpi-drives-sub">Distinct Cleana drives joined</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Total Service Hours</span>
+              <span class="kpi-icon kpi-emerald" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-val" id="cd-kpi-hours">0</strong>
+            <span class="kpi-sub" id="cd-kpi-hours-sub">Avg 0 hrs per student</span>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">NSS Units Active</span>
+              <span class="kpi-icon kpi-mint" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-val" id="cd-kpi-units">0</strong>
+            <span class="kpi-sub" id="cd-kpi-units-sub">Campus NSS units mobilized</span>
+          </article>
+        </section>
+
+        <!-- NSS Student Volunteer Roster -->
+        <section class="panel cd-panel" aria-label="College NSS volunteer roster">
+          <div class="panel-head cd-panel-head">
+            <div>
+              <span class="section-kicker">Student Roster</span>
+              <h2 id="cd-roster-heading">NSS Volunteers</h2>
+            </div>
+            <div class="cd-roster-tools">
+              <label class="search-field cd-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="cd-search" placeholder="Search name, roll no., dept, drive..." autocomplete="off" />
+              </label>
+              <select id="cd-unit-filter" class="cd-unit-select" aria-label="Filter by NSS unit">
+                <option value="all">All Units</option>
+                <option value="Unit 1">Unit 1</option>
+                <option value="Unit 2">Unit 2</option>
+                <option value="Unit 3">Unit 3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table cd-table">
+              <thead>
+                <tr>
+                  <th>Student Volunteer</th>
+                  <th>Dept &amp; Year</th>
+                  <th>Unit</th>
+                  <th>Contact</th>
+                  <th>Joined Campaign</th>
+                  <th>Service Hours</th>
+                  <th class="col-actions-th">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cd-roster-body"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state cd-empty" id="cd-roster-empty" hidden>
+            <h3>No NSS students found</h3>
+            <p id="cd-roster-empty-msg">Register the first NSS student volunteer for this college to start tracking cleanup impact.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="cd-empty-reg-btn">+ Register student</button>
+          </div>
+        </section>
+
+        <!-- Bottom Grid: Cleana Campaigns + Coimbatore Leaderboard -->
+        <div class="cd-split-grid">
+          <!-- Joined & Open Cleana Campaigns -->
+          <section class="panel cd-panel" aria-label="Cleana cleanup campaigns for this college">
+            <div class="panel-head">
+              <div>
+                <span class="section-kicker">Cleana Drives</span>
+                <h2>Join Cleanup Campaigns</h2>
+              </div>
+              <a href="campaigns.html" class="btn btn-outline btn-sm">View all drives</a>
+            </div>
+            <div class="cd-camp-list" id="cd-camp-list"></div>
+          </section>
+
+          <!-- Network Mini-Leaderboard -->
+          <section class="panel cd-panel" aria-label="Coimbatore colleges participation comparison">
+            <div class="panel-head">
+              <div>
+                <span class="section-kicker">Network Pulse</span>
+                <h2>Coimbatore Chapters</h2>
+              </div>
+              <a href="colleges.html" class="btn btn-outline btn-sm">Directory</a>
+            </div>
+            <p class="cd-board-note">Switch instantly to any college dashboard to compare NSS participation and service hours.</p>
+            <div class="cd-board" id="cd-board"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Register NSS Student Modal -->
+  <div class="modal-backdrop" id="cd-modal" role="dialog" aria-modal="true" aria-labelledby="cd-modal-title" hidden>
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">NSS Student Enrollment</span>
+          <h2 id="cd-modal-title">Register NSS Student Volunteer</h2>
+        </div>
+        <button class="icon-close" type="button" id="cd-modal-close" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="cd-reg-form" class="modal-form" novalidate>
+        <div class="field">
+          <label for="cd-f-college">College <span class="req" aria-hidden="true">*</span></label>
+          <select id="cd-f-college" required></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cd-f-name">Student full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="cd-f-name" type="text" placeholder="e.g., Ananya M." maxlength="60" required />
+          </div>
+          <div class="field">
+            <label for="cd-f-roll">Register / Roll no. <span class="req" aria-hidden="true">*</span></label>
+            <input id="cd-f-roll" type="text" placeholder="e.g., 26BIT042" maxlength="24" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cd-f-dept">Department &amp; year <span class="req" aria-hidden="true">*</span></label>
+            <input id="cd-f-dept" type="text" placeholder="e.g., B.Sc IT · I Year" maxlength="40" required />
+          </div>
+          <div class="field">
+            <label for="cd-f-unit">NSS unit</label>
+            <select id="cd-f-unit">
+              <option value="Unit 1">NSS Unit 1</option>
+              <option value="Unit 2">NSS Unit 2</option>
+              <option value="Unit 3">NSS Unit 3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="cd-f-email">College / personal email <span class="req" aria-hidden="true">*</span></label>
+            <input id="cd-f-email" type="email" placeholder="student@kprcas.ac.in" required />
+          </div>
+          <div class="field">
+            <label for="cd-f-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+            <input id="cd-f-phone" type="tel" placeholder="+91 98400 12345" maxlength="20" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cd-f-campaign">Join Cleana cleanup campaign</label>
+          <select id="cd-f-campaign"></select>
+        </div>
+
+        <p class="form-error" id="cd-f-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cd-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Register &amp; join drive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="college-dashboard.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>

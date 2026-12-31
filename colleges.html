@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coimbatore Colleges NSS Hub — Cleana</title>
+  <meta name="description" content="Coimbatore colleges directory led by KPRCAS. Register as an NSS student volunteer, join Cleana cleanup campaigns, and open college-wise dashboards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="colleges.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="col-body">
+  <a class="skip-link" href="#col-main">Skip to colleges list</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="colleges.html" class="nav-active" aria-current="page">Colleges NSS</a>
+        <a href="college-dashboard.html?college=kprcas">KPRCAS Hub</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="col-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="col-main" id="col-main">
+    <div class="container">
+      <!-- Intro Header -->
+      <section class="col-hero">
+        <div class="col-hero-copy">
+          <span class="section-kicker">Coimbatore NSS Network</span>
+          <h1>Coimbatore Colleges &amp; NSS Volunteers</h1>
+          <p>Students from <strong>KPRCAS</strong> and colleges across Coimbatore can register as NSS volunteers, join Cleana cleanup drives, and track impact on their own dedicated college dashboard.</p>
+          <div class="col-summary-chips">
+            <span class="col-chip"><strong id="col-total-colleges">16</strong> colleges listed</span>
+            <span class="col-chip col-chip-green"><strong id="col-total-nss">0</strong> NSS volunteers</span>
+            <span class="col-chip"><strong id="col-total-hours">0</strong> service hours</span>
+          </div>
+        </div>
+        <div class="col-hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="hero-register-nss">Register as NSS Volunteer</button>
+          <a href="college-dashboard.html?college=kprcas" class="btn btn-outline btn-lg">Open KPRCAS Dashboard</a>
+        </div>
+      </section>
+
+      <!-- Featured #1 College Card: KPRCAS -->
+      <section class="kprcas-spotlight" id="kprcas-spotlight" aria-label="Featured college KPRCAS">
+        <div class="kpr-copy">
+          <span class="eyebrow eyebrow-dark">
+            <span class="live-dot" aria-hidden="true"></span>
+            #1 Featured Institution · Lead NSS Chapter
+          </span>
+          <h2>KPRCAS — KPR College of Arts Science and Research</h2>
+          <p>Avinashi Road, Uthupalayam, Coimbatore · Leading campus sustainability and neighborhood cleanup drives with active Cleana NSS units.</p>
+          <div class="kpr-actions">
+            <a href="college-dashboard.html?college=kprcas" class="btn btn-lg kpr-btn-white">Open KPRCAS Dashboard</a>
+            <button type="button" class="btn btn-lg kpr-btn-ghost" data-reg-college="kprcas">Join KPRCAS NSS Team</button>
+          </div>
+        </div>
+        <div class="kpr-stats">
+          <div><strong id="kpr-vol-count">0</strong><span>NSS Volunteers</span></div>
+          <div><strong id="kpr-camp-count">0</strong><span>Drives Joined</span></div>
+          <div><strong id="kpr-hr-count">0</strong><span>Service Hours</span></div>
+          <div><strong>#1</strong><span>Network Rank</span></div>
+        </div>
+      </section>
+
+      <!-- Filter & Search Bar -->
+      <section class="col-toolbar" aria-label="Filter Coimbatore colleges">
+        <div class="filter-pills" role="tablist" aria-label="Filter by college type">
+          <button class="pill active" type="button" data-col-filter="all" role="tab" aria-selected="true">All Colleges</button>
+          <button class="pill" type="button" data-col-filter="Arts & Science" role="tab" aria-selected="false">Arts &amp; Science</button>
+          <button class="pill" type="button" data-col-filter="Engineering" role="tab" aria-selected="false">Engineering</button>
+          <button class="pill" type="button" data-col-filter="University" role="tab" aria-selected="false">University</button>
+        </div>
+
+        <label class="search-field col-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="col-search" placeholder="Search college name or area..." autocomplete="off" />
+        </label>
+      </section>
+
+      <!-- Colleges Grid (KPRCAS always #1 first) -->
+      <section aria-label="Coimbatore colleges directory">
+        <div class="col-grid" id="col-grid"></div>
+        <div class="empty-state" id="col-empty" hidden>
+          <h3>No colleges match your search</h3>
+          <p>Try clearing your filter or search term to view all Coimbatore colleges.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- NSS Student Volunteer Registration Modal -->
+  <div class="modal-backdrop" id="nss-modal" role="dialog" aria-modal="true" aria-labelledby="nss-modal-title" hidden>
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">NSS Student Enrollment</span>
+          <h2 id="nss-modal-title">Register as NSS Volunteer</h2>
+        </div>
+        <button class="icon-close" type="button" id="nss-close" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="nss-form" class="modal-form" novalidate>
+        <div class="field">
+          <label for="nss-college">College <span class="req" aria-hidden="true">*</span></label>
+          <select id="nss-college" required></select>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="nss-name">Student full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="nss-name" type="text" placeholder="e.g., Gayathri S." maxlength="60" required />
+          </div>
+          <div class="field">
+            <label for="nss-roll">Register / Roll no. <span class="req" aria-hidden="true">*</span></label>
+            <input id="nss-roll" type="text" placeholder="e.g., 26BIT039" maxlength="24" required />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="nss-dept">Department &amp; year <span class="req" aria-hidden="true">*</span></label>
+            <input id="nss-dept" type="text" placeholder="e.g., B.Sc IT · II Year" maxlength="40" required />
+          </div>
+          <div class="field">
+            <label for="nss-unit">NSS unit</label>
+            <select id="nss-unit">
+              <option value="Unit 1">NSS Unit 1</option>
+              <option value="Unit 2">NSS Unit 2</option>
+              <option value="Unit 3">NSS Unit 3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="nss-email">College / personal email <span class="req" aria-hidden="true">*</span></label>
+            <input id="nss-email" type="email" placeholder="student@college.ac.in" required />
+          </div>
+          <div class="field">
+            <label for="nss-phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+            <input id="nss-phone" type="tel" placeholder="+91 98400 12345" maxlength="20" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="nss-campaign">Join Cleana cleanup campaign</label>
+          <select id="nss-campaign"></select>
+        </div>
+
+        <p class="form-error" id="nss-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="nss-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Register &amp; join drive</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="colleges.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>
