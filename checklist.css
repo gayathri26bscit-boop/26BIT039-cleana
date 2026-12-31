@@ -1,0 +1,337 @@
+/* ==========================================================================
+   Cleana — Cleanup Activity Checklist UI
+   Shares design tokens with styles.css and dashboard.css
+   ========================================================================== */
+
+/* Hero Progress Banner */
+.chk-summary-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.chk-ring-wrap {
+  flex-shrink: 0;
+}
+.chk-ring {
+  width: 126px;
+  height: 126px;
+  display: block;
+}
+#chk-ring-arc {
+  transition: stroke-dashoffset 0.45s var(--ease);
+}
+.chk-ring-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  fill: var(--ink-900);
+}
+.chk-ring-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--ink-400);
+}
+
+.chk-sum-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chk-sum-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chk-sum-head h2 {
+  font-size: 1.32rem;
+  font-weight: 800;
+}
+.chk-sum-body .progress-track {
+  margin-top: 0;
+}
+
+.chk-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.chk-ind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 13px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chk-ind strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+.ind-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.ind-done {
+  background: var(--brand-100);
+  border: 1px solid var(--brand-200);
+  color: var(--brand-700);
+}
+.ind-done strong {
+  color: var(--brand-700);
+}
+.ind-done .ind-dot {
+  background: var(--brand-600);
+}
+.ind-pending {
+  background: #f2f6f3;
+  border: 1px solid var(--border-strong);
+  color: var(--ink-700);
+}
+.ind-pending .ind-dot {
+  background: var(--ink-900);
+}
+.ind-total {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  color: var(--ink-500);
+}
+.ind-total .ind-dot {
+  background: #a5cbb2;
+}
+
+/* Add Item Bar */
+.chk-add-panel {
+  padding: 14px 16px;
+}
+.chk-add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(160px, 0.9fr) 110px auto;
+  gap: 10px;
+}
+.chk-add-form input,
+.chk-add-form select {
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-mint);
+  font-size: 0.9rem;
+  color: var(--ink-900);
+  outline: none;
+  min-width: 0;
+}
+.chk-add-form input:focus,
+.chk-add-form select:focus {
+  background: var(--bg-white);
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px rgba(21, 127, 71, 0.1);
+}
+
+/* Filters Row */
+.chk-filters-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Grouped Checklists */
+.chk-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chk-group-card {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.chk-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.chk-group-head h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+.chk-group-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-700);
+  font-variant-numeric: tabular-nums;
+}
+.chk-group-bar {
+  margin-bottom: 16px;
+}
+
+.chk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.chk-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-white);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.chk-item:hover {
+  border-color: var(--border-strong);
+  background: #fbfdfb;
+}
+.chk-item.is-done {
+  background: #f3fbf6;
+  border-color: var(--brand-200);
+}
+
+.chk-check-label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.chk-check-label input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.chk-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-white);
+  flex-shrink: 0;
+  position: relative;
+  transition: all 0.16s ease;
+}
+.chk-check-label input:checked + .chk-box {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+}
+.chk-check-label input:checked + .chk-box::after {
+  content: '';
+  position: absolute;
+  left: 6.5px;
+  top: 2px;
+  width: 5px;
+  height: 11px;
+  border: solid #ffffff;
+  border-width: 0 2.3px 2.3px 0;
+  transform: rotate(45deg);
+}
+.chk-check-label input:focus-visible + .chk-box {
+  outline: 2.5px solid var(--brand-500);
+  outline-offset: 2px;
+}
+
+.chk-text {
+  min-width: 0;
+  flex: 1;
+}
+.chk-title {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  line-height: 1.35;
+}
+.chk-item.is-done .chk-title {
+  color: var(--ink-500);
+  text-decoration: line-through;
+  text-decoration-color: var(--brand-500);
+}
+
+/* Completed & Pending Indicators */
+.chk-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.chk-status-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.pill-completed {
+  background: var(--brand-600);
+  color: #ffffff;
+}
+.pill-completed i {
+  background: #bdf7d3;
+}
+.pill-pending-ind {
+  background: var(--bg-sage);
+  color: var(--ink-900);
+  border: 1px solid var(--border-strong);
+}
+.pill-pending-ind i {
+  background: var(--ink-900);
+}
+
+@media (max-width: 960px) {
+  .chk-add-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .chk-add-form input {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 680px) {
+  .chk-summary-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .chk-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .chk-add-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chk-add-form input {
+    grid-column: auto;
+  }
+}
