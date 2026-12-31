@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waste Collection Tracking — Cleana</title>
+  <meta name="description" content="Track collected waste, recycling diversion rates, bag tallies, and campaign waste-goal progress on Cleana." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="waste-tracker.css" />
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#wt-main">Skip to waste tracker</a>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="dash-layout">
+    <!-- Shared Dashboard Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand" aria-label="Cleana home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+              <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">cleana</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-label">Workspace</span>
+        <a href="dashboard.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="waste-tracker.html" class="side-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/><path d="m9.5 6.5 1.4-2.4a1.8 1.8 0 0 1 3.1 0l3.7 6.4"/><path d="m14 15-3 3 3 3"/></svg>
+          Waste Tracking
+          <span class="side-count" id="side-log-count">0</span>
+        </a>
+        <a href="notifications.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Notifications
+        </a>
+        <a href="schedule.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Schedule
+        </a>
+        <a href="tasks.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Task Assignment
+        </a>
+        <a href="volunteers.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Volunteers
+        </a>
+        <a href="campaigns.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Campaigns
+        </a>
+
+        <span class="sidebar-label sidebar-label-spaced">Quick Links</span>
+        <a href="report.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+          Report issue
+        </a>
+        <a href="index.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Homepage
+        </a>
+        <a href="auth.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          Account
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="auth.html" class="profile-chip" id="sidebar-profile">
+          <span class="profile-avatar" id="profile-avatar">CL</span>
+          <div class="profile-meta">
+            <strong id="profile-name">Organizer</strong>
+            <span id="profile-sub">Sign in or manage</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="dash-content">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>Waste Collection Tracking</h1>
+            <p class="topbar-sub">Monitor collected waste weight, recycling streams, and live campaign progress</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" id="wt-export-btn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Export CSV
+          </button>
+          <button class="btn btn-primary btn-sm" id="wt-focus-log-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Log waste
+          </button>
+        </div>
+      </header>
+
+      <main class="dash-main" id="wt-main">
+        <!-- 4 KPI Cards -->
+        <section class="kpi-grid" aria-label="Waste collection summary">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Total Waste Collected</span>
+              <span class="kpi-icon icon-solid" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/><path d="m9.5 6.5 1.4-2.4a1.8 1.8 0 0 1 3.1 0l3.7 6.4"/><path d="m14 15-3 3 3 3"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="wt-kpi-kg">0 kg</div>
+            <div class="kpi-foot">
+              <span class="kpi-pill" id="wt-kpi-tonnes">0.00 tonnes</span>
+              <span class="kpi-meta">Verified weigh-ins</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Bags Collected</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="wt-kpi-bags">0</div>
+            <div class="kpi-foot">
+              <span class="kpi-pill" id="wt-kpi-goal-bags">of 0 target</span>
+              <span class="kpi-meta">Across active drives</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Diverted &amp; Recycled</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="wt-kpi-diversion">0%</div>
+            <div class="kpi-foot">
+              <span class="kpi-pill" id="wt-kpi-diverted-kg">0 kg sorted</span>
+              <span class="kpi-meta">Saved from landfill</span>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Campaign Goal Progress</span>
+              <span class="kpi-icon icon-pending" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="wt-kpi-progress">0%</div>
+            <div class="kpi-foot">
+              <span class="kpi-pill pill-pending" id="wt-kpi-camps-done">0 / 0 drives active</span>
+              <span class="kpi-meta">Overall bag target</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Analytics Split: Waste Breakdown Donut + Quick Log Form -->
+        <div class="wt-top-grid">
+          <!-- Waste Stream Donut Chart -->
+          <section class="panel" aria-labelledby="stream-heading">
+            <div class="panel-head-compact">
+              <div>
+                <span class="section-kicker">Waste streams</span>
+                <h2 id="stream-heading">Collected Waste Breakdown</h2>
+                <p class="panel-sub-sm">Distribution by material type (kg &amp; share of total)</p>
+              </div>
+              <span class="badge badge-soft" id="stream-total-badge">0 kg total</span>
+            </div>
+
+            <div class="wt-donut-wrap">
+              <svg class="wt-donut" viewBox="0 0 160 160" id="wt-donut-svg" aria-label="Waste stream breakdown donut chart">
+                <circle cx="80" cy="80" r="60" fill="none" stroke="#EAF4EC" stroke-width="20" />
+                <g id="wt-donut-segments"></g>
+                <text x="80" y="76" text-anchor="middle" class="wt-donut-val" id="wt-donut-val">0 kg</text>
+                <text x="80" y="95" text-anchor="middle" class="wt-donut-lbl">collected</text>
+              </svg>
+              <ul class="wt-legend" id="wt-legend"></ul>
+            </div>
+
+            <div class="wt-stream-bars" id="wt-stream-bars"></div>
+          </section>
+
+          <!-- Log Waste Collection Form -->
+          <section class="panel wt-log-panel" id="wt-log-section" aria-labelledby="log-form-heading">
+            <div class="panel-head-compact">
+              <div>
+                <span class="section-kicker">Record weigh-in</span>
+                <h2 id="log-form-heading">Log Collected Waste</h2>
+                <p class="panel-sub-sm">Add bag counts and weight to update campaign progress live.</p>
+              </div>
+            </div>
+
+            <div class="wt-alert" id="wt-alert" role="alert" hidden></div>
+
+            <form id="wt-log-form" class="wt-form" novalidate>
+              <div class="wt-field">
+                <label for="wt-campaign">Campaign <span class="req" aria-hidden="true">*</span></label>
+                <select id="wt-campaign" name="campaign" required></select>
+              </div>
+
+              <div class="wt-row">
+                <div class="wt-field">
+                  <label for="wt-stream">Waste stream <span class="req" aria-hidden="true">*</span></label>
+                  <select id="wt-stream" name="stream">
+                    <option value="Plastic">Plastic</option>
+                    <option value="Paper & Card">Paper &amp; Card</option>
+                    <option value="Glass & Metal">Glass &amp; Metal</option>
+                    <option value="Organic">Organic</option>
+                    <option value="General">General (Landfill)</option>
+                  </select>
+                </div>
+
+                <div class="wt-field">
+                  <label for="wt-date">Collection date</label>
+                  <input id="wt-date" name="date" type="date" />
+                </div>
+              </div>
+
+              <div class="wt-row">
+                <div class="wt-field">
+                  <label for="wt-weight">Weight (kg) <span class="req" aria-hidden="true">*</span></label>
+                  <input id="wt-weight" name="weight" type="number" min="0.5" max="2000" step="0.5" placeholder="e.g., 18.5" required />
+                </div>
+
+                <div class="wt-field">
+                  <label for="wt-bags">Bags count <span class="req" aria-hidden="true">*</span></label>
+                  <input id="wt-bags" name="bags" type="number" min="1" max="500" placeholder="e.g., 6" required />
+                </div>
+              </div>
+
+              <div class="wt-field">
+                <label for="wt-notes">Notes (optional)</label>
+                <input id="wt-notes" name="notes" type="text" maxlength="100" placeholder="e.g., Zone A shoreline sorting station" />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                Add collection log
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Campaign Progress Cards -->
+        <section class="panel" aria-labelledby="progress-heading">
+          <div class="panel-head">
+            <div>
+              <h2 id="progress-heading">Campaign Waste-Goal Progress</h2>
+              <p>Live progress comparing logged waste bags and weight against each campaign’s target.</p>
+            </div>
+            <a href="campaigns.html" class="btn btn-outline btn-sm">View all campaigns</a>
+          </div>
+          <div class="wt-progress-grid" id="wt-progress-grid"></div>
+        </section>
+
+        <!-- Collection Logs Table -->
+        <section class="panel" aria-labelledby="logs-heading">
+          <div class="wt-table-head">
+            <div>
+              <h2 id="logs-heading">Recent Waste Collection Logs</h2>
+              <p>Every recorded bag count and weigh-in synced locally across your dashboard.</p>
+            </div>
+            <div class="wt-table-filters">
+              <select class="wt-mini-select" id="wt-filter-campaign" aria-label="Filter logs by campaign">
+                <option value="all">All campaigns</option>
+              </select>
+              <select class="wt-mini-select" id="wt-filter-stream" aria-label="Filter logs by waste stream">
+                <option value="all">All streams</option>
+                <option value="Plastic">Plastic</option>
+                <option value="Paper & Card">Paper &amp; Card</option>
+                <option value="Glass & Metal">Glass &amp; Metal</option>
+                <option value="Organic">Organic</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table wt-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Campaign</th>
+                  <th>Waste stream</th>
+                  <th>Bags</th>
+                  <th>Weight</th>
+                  <th>Logged by</th>
+                  <th class="th-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="wt-tbody"></tbody>
+            </table>
+          </div>
+          <p class="panel-empty" id="wt-empty" hidden>No waste collection logs match this filter.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="waste-tracker.js"></script>
+</body>
+</html>

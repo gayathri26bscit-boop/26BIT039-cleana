@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Unclean Place — Cleana</title>
+  <meta name="description" content="Report unclean public places, illegal dumping, overflowing bins, or littered parks so Cleana organizers can schedule cleanup drives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body class="rep-body">
+  <a class="skip-link" href="#report-main">Skip to complaint form</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="search.html">Search</a>
+        <a href="report.html" class="nav-active" aria-current="page">Report issue</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="rep-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="rep-main" id="report-main">
+    <div class="container">
+      <!-- Intro -->
+      <div class="rep-intro">
+        <span class="section-kicker">Community reporting</span>
+        <h1>Report an unclean public place</h1>
+        <p>Spotted illegal dumping, overflowing bins, or litter blocking a park or drain? Submit a quick complaint so local Cleana organizers can schedule a cleanup.</p>
+      </div>
+
+      <div class="rep-grid">
+        <!-- Left: Complaint Form Card -->
+        <section class="rep-card" aria-labelledby="rep-form-heading">
+          <!-- Confirmation State -->
+          <div class="rep-success" id="rep-success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2>Complaint registered!</h2>
+            <p>Reference ID: <strong id="rep-ref-id">CLN-1001</strong> — your report has been shared with local Cleana organizers.</p>
+            <div class="success-summary" id="rep-success-summary"></div>
+            <div class="success-actions">
+              <a href="notifications.html" class="btn btn-primary">View alerts</a>
+              <button type="button" class="btn btn-outline" id="rep-another-btn">Submit another report</button>
+            </div>
+          </div>
+
+          <form id="rep-form" novalidate>
+            <div class="rep-card-head">
+              <span class="section-kicker">Complaint details</span>
+              <h2 id="rep-form-heading">Tell us what needs cleaning</h2>
+            </div>
+
+            <div class="rep-alert" id="rep-alert" role="alert" hidden></div>
+
+            <div class="rep-fields">
+              <!-- Issue Title -->
+              <div class="rep-field">
+                <label for="rep-title">Issue headline <span class="req" aria-hidden="true">*</span></label>
+                <input id="rep-title" name="title" type="text" placeholder="e.g., Overflowing waste bins near East Bus Stop" maxlength="75" required />
+              </div>
+
+              <!-- Category & Severity -->
+              <div class="rep-row">
+                <div class="rep-field">
+                  <label for="rep-category">Issue type <span class="req" aria-hidden="true">*</span></label>
+                  <select id="rep-category" name="category">
+                    <option value="Illegal dumping">Illegal dumping</option>
+                    <option value="Overflowing bins">Overflowing bins</option>
+                    <option value="Plastic & litter">Plastic &amp; litter</option>
+                    <option value="Blocked drain">Blocked drain / gutter</option>
+                    <option value="Park / river waste">Park or riverbank waste</option>
+                  </select>
+                </div>
+
+                <div class="rep-field">
+                  <label for="rep-severity">Severity level</label>
+                  <select id="rep-severity" name="severity">
+                    <option value="Medium">Medium — Needs cleanup soon</option>
+                    <option value="High">High — Urgent / health hazard</option>
+                    <option value="Low">Low — Minor litter</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Location & Landmark -->
+              <div class="rep-field">
+                <label for="rep-location">Public place / location <span class="req" aria-hidden="true">*</span></label>
+                <div class="rep-input-wrap">
+                  <svg class="rep-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <input id="rep-location" name="location" type="text" placeholder="Street name, park gate, beach stretch, or nearby landmark" maxlength="90" required />
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="rep-field">
+                <div class="rep-label-row">
+                  <label for="rep-description">Description <span class="req" aria-hidden="true">*</span></label>
+                  <span class="char-count" id="rep-char-count">0 / 320</span>
+                </div>
+                <textarea id="rep-description" name="description" rows="4" maxlength="320" placeholder="Describe the type of waste, approximate size, safety concerns, and best access route for volunteers..." required></textarea>
+              </div>
+
+              <!-- Optional Photo Evidence -->
+              <div class="rep-field">
+                <label for="rep-photo">Attach photo evidence (optional)</label>
+                <label class="photo-dropzone" for="rep-photo" id="photo-dropzone">
+                  <input id="rep-photo" name="photo" type="file" accept="image/*" hidden />
+                  <div class="dz-placeholder" id="dz-placeholder">
+                    <span class="dz-icon" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                    </span>
+                    <strong>Click to upload a photo</strong>
+                    <span>PNG, JPG, or WEBP previewed locally</span>
+                  </div>
+                  <div class="dz-preview" id="dz-preview" hidden>
+                    <img id="dz-preview-img" src="" alt="Uploaded complaint evidence preview" />
+                    <button type="button" class="dz-remove" id="dz-remove-btn" aria-label="Remove photo">×</button>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Reporter Contact -->
+              <div class="rep-row">
+                <div class="rep-field">
+                  <label for="rep-reporter">Your name</label>
+                  <input id="rep-reporter" name="reporter" type="text" placeholder="Optional (or Anonymous)" maxlength="50" />
+                </div>
+
+                <div class="rep-field">
+                  <label for="rep-contact">Phone or email</label>
+                  <input id="rep-contact" name="contact" type="text" placeholder="For status updates (optional)" maxlength="70" />
+                </div>
+              </div>
+            </div>
+
+            <div class="rep-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                Submit complaint
+              </button>
+              <button type="reset" class="btn btn-outline btn-lg">Clear form</button>
+            </div>
+            <p class="rep-note">Complaints are saved locally in this browser demo and trigger a live alert inside Notifications.</p>
+          </form>
+        </section>
+
+        <!-- Right: Recent Community Complaints Feed -->
+        <aside class="rep-sidebar" aria-label="Recent community complaints">
+          <div class="rep-side-stats">
+            <div class="rs-box">
+              <strong id="rs-total">0</strong>
+              <span>Reported</span>
+            </div>
+            <div class="rs-box">
+              <strong id="rs-review">0</strong>
+              <span>In review</span>
+            </div>
+            <div class="rs-box">
+              <strong id="rs-resolved">0</strong>
+              <span>Resolved</span>
+            </div>
+          </div>
+
+          <section class="rep-feed-card" aria-labelledby="recent-reports-title">
+            <div class="rep-feed-head">
+              <div>
+                <h3 id="recent-reports-title">Recent community reports</h3>
+                <p>Upvote places that urgently need a drive</p>
+              </div>
+              <select class="rep-mini-filter" id="rep-status-filter" aria-label="Filter reports by status">
+                <option value="all">All</option>
+                <option value="Submitted">Submitted</option>
+                <option value="In Review">In Review</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+
+            <ul class="rep-list" id="rep-list"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="report.js"></script>
+</body>
+</html>
