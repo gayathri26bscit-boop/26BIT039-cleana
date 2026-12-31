@@ -331,7 +331,7 @@
         return `
           <tr>
             <td>
-              <span class="tbl-camp-name">${escapeHTML(c.title)}</span>
+              <a class="tbl-camp-name" href="campaign-details.html?id=${encodeURIComponent(c.id)}">${escapeHTML(c.title)}</a>
               <span class="tbl-camp-loc">${escapeHTML(c.location)}</span>
             </td>
             <td><span class="badge badge-soft">${escapeHTML(c.category)}</span></td>

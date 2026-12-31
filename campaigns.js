@@ -316,7 +316,7 @@
                 <span class="camp-org">Hosted by ${escapeHTML(c.organizer || 'Cleana Organizer')}</span>
               </div>
 
-              <button class="camp-title-btn" type="button" data-detail="${escapeHTML(c.id)}">${escapeHTML(c.title)}</button>
+              <a class="camp-title-btn" href="campaign-details.html?id=${encodeURIComponent(c.id)}">${escapeHTML(c.title)}</a>
 
               <p class="camp-desc">${escapeHTML(c.description || 'Join neighbors to clear litter, sort recyclables, and keep this public space welcoming for everyone.')}</p>
 
@@ -346,7 +346,7 @@
                   <button class="btn btn-sm ${isJoined ? 'btn-joined' : 'btn-primary'}" type="button" data-participate="${escapeHTML(c.id)}" ${!isJoined && left === 0 ? 'disabled' : ''}>
                     ${isJoined ? 'Participating ✓' : left === 0 ? 'Full' : 'Participate'}
                   </button>
-                  <button class="btn btn-outline btn-sm" type="button" data-detail="${escapeHTML(c.id)}">Details</button>
+                  <a class="btn btn-outline btn-sm" href="campaign-details.html?id=${encodeURIComponent(c.id)}">Details</a>
                 </div>
               </div>
             </div>
