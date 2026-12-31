@@ -291,3 +291,51 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Global Navbar Notification Bell & Hub Icon */
+.r-nav-icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-white);
+  color: var(--ink-700);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+.r-nav-icon-btn:hover {
+  border-color: var(--brand-600);
+  background: var(--bg-mint);
+  color: var(--brand-700);
+}
+.r-bell-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-600);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified Dashboard Sidebar Consistency */
+.dash-sidebar .sidebar-nav {
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+.dash-sidebar .side-link {
+  padding: 8.5px 12px;
+  font-size: 0.87rem;
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cleana — Complete Application Hub</title>
+  <meta name="description" content="Explore the complete connected Cleana community cleanup application: homepage, login, dashboard, campaigns, volunteers, notifications, and reports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="sitemap.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body class="hub-body">
+  <a class="skip-link" href="#hub-main">Skip to application hub</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="volunteers.html">Volunteers</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Admin</a>
+        <a href="campaign-report.html">Reports</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-main" id="hub-main">
+    <div class="container">
+      <!-- Hero Banner -->
+      <section class="hub-hero">
+        <div class="hub-hero-copy">
+          <span class="eyebrow eyebrow-dark">
+            <span class="live-dot" aria-hidden="true"></span>
+            Complete Connected Suite · 24 Screens
+          </span>
+          <h1>Everything in Cleana, connected seamlessly.</h1>
+          <p>Jump directly into any screen across the entire community cleanup platform—every module shares the green-and-white design system, unified navigation, and live browser data.</p>
+          <div class="hub-hero-cta">
+            <a href="index.html" class="btn btn-lg hub-btn-white">Open Homepage</a>
+            <a href="dashboard.html" class="btn btn-lg hub-btn-ghost">Open Dashboard</a>
+            <a href="admin.html" class="btn btn-lg hub-btn-ghost">Admin Console</a>
+          </div>
+        </div>
+        <div class="hub-live-stats" id="hub-live-stats">
+          <div><strong id="hs-camps">6</strong><span>Campaigns</span></div>
+          <div><strong id="hs-vols">6</strong><span>Volunteers</span></div>
+          <div><strong id="hs-tasks">8</strong><span>Tasks</span></div>
+          <div><strong id="hs-notifs">3</strong><span>Unread alerts</span></div>
+        </div>
+      </section>
+
+      <!-- Module Groups -->
+      <div class="hub-groups">
+        <!-- Group 1: Homepage & Auth -->
+        <section class="hub-group">
+          <div class="hg-head">
+            <span class="hg-num">01</span>
+            <div>
+              <h2>Homepage &amp; Authentication</h2>
+              <p>Public landing experience and local user account onboarding.</p>
+            </div>
+          </div>
+          <div class="hub-cards">
+            <a class="hub-card" href="index.html">
+              <span class="hc-badge">Landing</span>
+              <h3>Homepage</h3>
+              <p>Hero, live metrics, featured drives, toolkit preview, and organizer spotlight.</p>
+            </a>
+            <a class="hub-card" href="auth.html">
+              <span class="hc-badge">Auth</span>
+              <h3>Login &amp; Sign up</h3>
+              <p>Split-screen sign-in and registration with email, username, password strength meter, and session state.</p>
+            </a>
+            <a class="hub-card" href="auth.html#signup">
+              <span class="hc-badge">Onboarding</span>
+              <h3>Create Account</h3>
+              <p>Jump directly to the sign-up form to register a new Cleana account.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Group 2: Campaign Management -->
+        <section class="hub-group">
+          <div class="hg-head">
+            <span class="hg-num">02</span>
+            <div>
+              <h2>Campaign Management</h2>
+              <p>Create, browse, search, schedule, and inspect community cleanup drives.</p>
+            </div>
+          </div>
+          <div class="hub-cards">
+            <a class="hub-card" href="campaigns.html">
+              <span class="hc-badge">Browse</span>
+              <h3>Cleanup Campaign List</h3>
+              <p>Images, full descriptions, list/grid views, filters, sorting, and Participate buttons.</p>
+            </a>
+            <a class="hub-card" href="campaign-details.html">
+              <span class="hc-badge">Details</span>
+              <h3>Campaign Details</h3>
+              <p>Event schedule, meeting map, supplies list, and live registered volunteer roster.</p>
+            </a>
+            <a class="hub-card" href="register-campaign.html">
+              <span class="hc-badge">Create</span>
+              <h3>Campaign Registration</h3>
+              <p>Register a new campaign with name, date, time, location, description, and live preview.</p>
+            </a>
+            <a class="hub-card" href="search.html">
+              <span class="hc-badge">Search</span>
+              <h3>Search Campaigns</h3>
+              <p>Find cleanup drives simultaneously by name, exact date, and neighborhood location.</p>
+            </a>
+            <a class="hub-card" href="schedule.html">
+              <span class="hc-badge">Calendar</span>
+              <h3>Cleanup Schedule</h3>
+              <p>Interactive monthly calendar with event pills, day agenda panel, and timeline.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Group 3: Volunteer & Task Management -->
+        <section class="hub-group">
+          <div class="hg-head">
+            <span class="hg-num">03</span>
+            <div>
+              <h2>Volunteer &amp; Task Management</h2>
+              <p>Register volunteers, track roll call, assign cleanup activities, and monitor readiness.</p>
+            </div>
+          </div>
+          <div class="hub-cards">
+            <a class="hub-card" href="register-volunteer.html">
+              <span class="hc-badge">Signup</span>
+              <h3>Volunteer Registration</h3>
+              <p>Register with name, email, phone number, address, campaign preference, and live roster.</p>
+            </a>
+            <a class="hub-card" href="volunteers.html">
+              <span class="hc-badge">Directory</span>
+              <h3>Volunteer Dashboard</h3>
+              <p>Full volunteer contact sheet, interactive task chips, assignment modal, and CSV export.</p>
+            </a>
+            <a class="hub-card" href="tasks.html">
+              <span class="hc-badge">Admin</span>
+              <h3>Task Assignment</h3>
+              <p>Assign activities, pick from templates, balance team workload, and reassign inline.</p>
+            </a>
+            <a class="hub-card" href="attendance.html">
+              <span class="hc-badge">Roll call</span>
+              <h3>Volunteer Attendance</h3>
+              <p>Mark Present or Absent status per session with check-in timestamps and CSV export.</p>
+            </a>
+            <a class="hub-card" href="checklist.html">
+              <span class="hc-badge">Readiness</span>
+              <h3>Activity Checklist</h3>
+              <p>Phase-grouped checklist (`Pre-Drive`, `Drive-Day`, `Wrap-Up`) with Completed &amp; Pending pills.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Group 4: Community, Notifications & Awareness -->
+        <section class="hub-group">
+          <div class="hg-head">
+            <span class="hg-num">04</span>
+            <div>
+              <h2>Community, Notifications &amp; Awareness</h2>
+              <p>Keep neighbors informed, collect reports, celebrate results, and promote clean sorting.</p>
+            </div>
+          </div>
+          <div class="hub-cards">
+            <a class="hub-card" href="notifications.html">
+              <span class="hc-badge">Alerts</span>
+              <h3>Notifications Center</h3>
+              <p>Campaign announcements, urgent alerts, unread badges, and alert preferences.</p>
+            </a>
+            <a class="hub-card" href="announcements.html">
+              <span class="hc-badge">Bulletin</span>
+              <h3>Community Announcements</h3>
+              <p>Featured notices, upcoming events sidebar, safety rules, and weekly digest signup.</p>
+            </a>
+            <a class="hub-card" href="report.html">
+              <span class="hc-badge">Complaints</span>
+              <h3>Report Unclean Place</h3>
+              <p>Community complaint form with photo preview, reference ID, and upvote feed.</p>
+            </a>
+            <a class="hub-card" href="gallery.html">
+              <span class="hc-badge">Impact</span>
+              <h3>Before &amp; After Gallery</h3>
+              <p>Interactive draggable comparison sliders, side-by-side view, lightbox, and upload.</p>
+            </a>
+            <a class="hub-card" href="feedback.html">
+              <span class="hc-badge">Reviews</span>
+              <h3>Volunteer Feedback</h3>
+              <p>5-star rating form, highlight chips, recommendation score, and volunteer stories.</p>
+            </a>
+            <a class="hub-card" href="recycling.html">
+              <span class="hc-badge">Education</span>
+              <h3>Recycling Awareness</h3>
+              <p>Bespoke SVG waste-bin illustrations, interactive item sorter, Do's/Don'ts, and quiz.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Group 5: Dashboards & Reports -->
+        <section class="hub-group">
+          <div class="hg-head">
+            <span class="hg-num">05</span>
+            <div>
+              <h2>Dashboards, Waste Tracking &amp; Reports</h2>
+              <p>High-level command centers, live progress percentages, and printable impact reports.</p>
+            </div>
+          </div>
+          <div class="hub-cards">
+            <a class="hub-card" href="dashboard.html">
+              <span class="hc-badge">Overview</span>
+              <h3>Organizer Dashboard</h3>
+              <p>Total campaigns, registered volunteers, completed tasks, pending tasks, and trend chart.</p>
+            </a>
+            <a class="hub-card" href="admin.html">
+              <span class="hc-badge">Control</span>
+              <h3>Administrator Console</h3>
+              <p>Tabbed admin hub for campaigns, volunteers, complaint triage, and CSV exports.</p>
+            </a>
+            <a class="hub-card" href="waste-tracker.html">
+              <span class="hc-badge">Waste</span>
+              <h3>Waste Tracking Dashboard</h3>
+              <p>Weight (kg), bag tallies, recycling diversion %, donut chart, and weigh-in logs.</p>
+            </a>
+            <a class="hub-card" href="progress.html">
+              <span class="hc-badge">Progress</span>
+              <h3>Campaign Progress</h3>
+              <p>Layered progress bars and composite completion percentages per campaign.</p>
+            </a>
+            <a class="hub-card" href="campaign-report.html">
+              <span class="hc-badge">Print / PDF</span>
+              <h3>Campaign Report</h3>
+              <p>Executive report of completed activities, volunteer participation, and collected waste.</p>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="margin-top:0;border-top:0;">
+      <span>© 2026 Cleana — Complete Community Cleanup Campaign Management Application.</span>
+      <div class="footer-meta-links">
+        <a href="index.html">Homepage</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="responsive.js"></script>
+  <script>
+    (() => {
+      const readLen = (k, fallback) => {
+        try {
+          const v = JSON.parse(localStorage.getItem(k) || 'null');
+          return Array.isArray(v) ? v.length : fallback;
+        } catch {
+          return fallback;
+        }
+      };
+      const readUnread = () => {
+        try {
+          const v = JSON.parse(localStorage.getItem('cleana_notifications_v1') || 'null');
+          return Array.isArray(v) ? v.filter((n) => n.unread).length : 3;
+        } catch {
+          return 3;
+        }
+      };
+      document.getElementById('hs-camps').textContent = String(readLen('cleana_campaigns_v1', 6));
+      document.getElementById('hs-vols').textContent = String(readLen('cleana_volunteers_v1', 6));
+      document.getElementById('hs-tasks').textContent = String(readLen('cleana_tasks_v1', 8));
+      document.getElementById('hs-notifs').textContent = String(readUnread());
+    })();
+  </script>
+</body>
+</html>
