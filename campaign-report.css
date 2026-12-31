@@ -1,0 +1,238 @@
+/* ==========================================================================
+   Cleana — Campaign Report Page
+   Shares design tokens with styles.css and dashboard.css
+   ========================================================================== */
+
+.rpt-actions {
+  flex-wrap: wrap;
+}
+.rpt-select {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border);
+  background: var(--bg-mint);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  cursor: pointer;
+  max-width: 240px;
+}
+
+/* Executive Banner */
+.rpt-banner {
+  padding: 32px 34px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(62% 110% at 96% 12%, rgba(36, 168, 91, 0.36) 0%, rgba(13, 40, 24, 0) 68%),
+    var(--ink-900);
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+  align-items: center;
+  gap: 28px;
+  box-shadow: var(--shadow-md);
+}
+.rpt-banner-copy h2 {
+  margin-top: 14px;
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  font-weight: 800;
+  color: #ffffff;
+}
+.rpt-banner-copy p {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  color: #d6ede0;
+  line-height: 1.55;
+}
+.rpt-banner-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rpt-banner-meta > div {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rpt-banner-meta span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9eddb7;
+}
+.rpt-banner-meta strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+/* Split Section */
+.rpt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Waste Donut */
+.rpt-donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+}
+.rpt-donut {
+  width: 152px;
+  height: 152px;
+  flex-shrink: 0;
+}
+.rpt-donut-val {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  fill: var(--ink-900);
+}
+.rpt-donut-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--ink-400);
+}
+.rpt-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.rpt-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-700);
+  font-variant-numeric: tabular-nums;
+}
+.rpt-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.rpt-legend strong {
+  margin-left: auto;
+  color: var(--ink-900);
+}
+
+/* Participation Bars */
+.rpt-turnout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 8px;
+}
+.rt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-700);
+  font-variant-numeric: tabular-nums;
+}
+.rt-top strong {
+  color: var(--brand-700);
+}
+.rt-row .progress-track {
+  margin-top: 0;
+}
+
+/* Completed Activities List */
+.rpt-act-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.rpt-act-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--bg-mint);
+  border: 1px solid var(--border);
+}
+.rpt-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--brand-600);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.rpt-act-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink-900);
+}
+.rpt-act-item span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.76rem;
+  color: var(--ink-500);
+}
+
+@media (max-width: 1120px) {
+  .rpt-banner,
+  .rpt-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .rpt-act-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rpt-donut-layout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rpt-legend {
+    width: 100%;
+  }
+}
+
+@media print {
+  .dash-sidebar,
+  .dash-topbar .topbar-right,
+  .sidebar-toggle {
+    display: none !important;
+  }
+  .dash-layout {
+    display: block;
+  }
+  .rpt-banner {
+    background: #157f47 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
