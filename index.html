@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cleana — Community Cleanup Campaign Management</title>
+  <meta name="description" content="Organize neighborhood cleanups, rally volunteers, track diverted waste, and measure real community impact with Cleana." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#campaigns">Campaigns</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#tools">Toolkit</a>
+        <a href="#impact">Impact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="nav-join-code-btn" type="button">Log in</button>
+        <button class="btn btn-primary btn-sm" data-open-create type="button">Start a campaign</button>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#campaigns">Campaigns</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#tools">Toolkit</a>
+      <a href="#impact">Impact</a>
+      <div class="mobile-menu-actions">
+        <button class="btn btn-outline" id="mobile-login-btn" type="button">Log in</button>
+        <button class="btn btn-primary" data-open-create type="button">Start a campaign</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            Live across 42 local neighborhoods
+          </div>
+          <h1>Turn local cleanup ideas into cleaner streets.</h1>
+          <p class="hero-lead">
+            Cleana brings organizers, volunteers, and waste-sorting goals into one calm workspace—so every weekend drive runs smoothly and every bag counted builds lasting impact.
+          </p>
+          <div class="hero-cta">
+            <a href="#campaigns" class="btn btn-primary btn-lg">
+              Explore campaigns
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <button class="btn btn-outline btn-lg" data-open-create type="button">Launch a drive</button>
+          </div>
+          <div class="hero-trust">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar av-1">AR</span>
+              <span class="avatar av-2">MK</span>
+              <span class="avatar av-3">SP</span>
+              <span class="avatar av-4">+</span>
+            </div>
+            <p class="trust-text"><strong>4,820+ volunteers</strong> organizing park, beach, and riverfront drives every month.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-photo-backdrop" aria-hidden="true"></div>
+          <figure class="hero-photo-frame">
+            <img src="assets/hero-cleanup.jpg" alt="Community volunteers working together during a sunny green park cleanup campaign" />
+          </figure>
+
+          <div class="hero-float-top" aria-label="Waste diverted this month">
+            <span class="float-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/><path d="m9.5 6.5 1.4-2.4a1.8 1.8 0 0 1 3.1 0l3.7 6.4"/><path d="m14 15-3 3 3 3"/></svg>
+            </span>
+            <div>
+              <strong>12.4 tonnes</strong>
+              <span>Diverted this month</span>
+            </div>
+          </div>
+
+          <div class="hero-float-card">
+            <div class="float-card-head">
+              <span class="badge badge-soft">This Saturday · 7:30 AM</span>
+              <span class="float-card-status">6 spots left</span>
+            </div>
+            <p class="float-card-title">Greenbelt Riverfront Drive</p>
+            <div class="progress-track" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="40" aria-label="Volunteer signups">
+              <span class="progress-fill" style="width: 85%;"></span>
+            </div>
+            <div class="float-card-foot">
+              <span><strong>34 / 40</strong> volunteers joined</span>
+              <button class="text-action" id="hero-join-btn" type="button">Join drive</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Strip -->
+    <section class="metrics-band" aria-label="Platform impact metrics">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <span class="metric-value" data-count="186">186</span>
+          <span class="metric-label">Completed campaigns</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value" data-count="4820">4,820</span>
+          <span class="metric-label">Active volunteers</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value" data-count="38.6" data-decimals="1" data-suffix=" t">38.6 t</span>
+          <span class="metric-label">Waste cleared &amp; sorted</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value" data-count="94" data-suffix="%">94%</span>
+          <span class="metric-label">Repeat volunteer rate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campaigns Hub -->
+    <section class="section" id="campaigns">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="section-kicker">Upcoming drives</span>
+            <h2>Find a cleanup near you</h2>
+            <p class="section-sub">Filter by environment, check live volunteer spots, or reserve your spot in one click.</p>
+          </div>
+          <button class="btn btn-outline" data-open-create type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Create campaign
+          </button>
+        </div>
+
+        <div class="toolbar reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter campaigns by category">
+            <button class="pill active" type="button" data-filter="all" role="tab" aria-selected="true">All drives</button>
+            <button class="pill" type="button" data-filter="Parks" role="tab" aria-selected="false">Parks</button>
+            <button class="pill" type="button" data-filter="Beaches" role="tab" aria-selected="false">Beaches</button>
+            <button class="pill" type="button" data-filter="Rivers" role="tab" aria-selected="false">Rivers</button>
+            <button class="pill" type="button" data-filter="Streets" role="tab" aria-selected="false">Streets</button>
+          </div>
+          <label class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="campaign-search" placeholder="Search neighborhood or drive..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="campaign-grid" id="campaign-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3>No matching campaigns found</h3>
+          <p>Try clearing your search or start a new cleanup drive for your neighborhood.</p>
+          <div class="empty-actions">
+            <button class="btn btn-outline btn-sm" id="reset-filters-btn" type="button">Reset filters</button>
+            <button class="btn btn-primary btn-sm" data-open-create type="button">Start a campaign</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-sage" id="how-it-works">
+      <div class="container">
+        <div class="section-head-center reveal">
+          <span class="section-kicker">How it works</span>
+          <h2>Simple from first idea to spotless finish</h2>
+          <p class="section-sub">Three structured steps replace messy group chats, lost spreadsheets, and uncounted bags.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <span class="step-num">01</span>
+            </div>
+            <h3>Plan &amp; map the route</h3>
+            <p>Pin meeting points, set start times, divide cleanup zones, and define waste-sorting targets before volunteers arrive.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="step-num">02</span>
+            </div>
+            <h3>Rally your neighborhood</h3>
+            <p>Share one clean link, manage live RSVPs, assign zone leads, and keep supply readiness visible to everyone involved.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </span>
+              <span class="step-num">03</span>
+            </div>
+            <h3>Log &amp; share the impact</h3>
+            <p>Record bag counts by waste type, publish verified totals for sponsors and councils, and celebrate your community milestones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolkit Bento Showcase -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="section-kicker">Campaign toolkit</span>
+            <h2>Everything organizers need on drive day</h2>
+            <p class="section-sub">Try the interactive previews below—built to keep every volunteer equipped, safe, and coordinated.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Interactive Supply Readiness Checklist -->
+          <article class="bento-card bento-large reveal">
+            <div class="bento-head">
+              <div>
+                <span class="badge badge-soft">Live preview</span>
+                <h3>Supply readiness checklist</h3>
+                <p>Tick off essentials as team leads confirm pickup before the drive starts.</p>
+              </div>
+              <div class="readiness-ring-wrap">
+                <span class="readiness-pct" id="readiness-pct">60%</span>
+                <span class="readiness-sub">Ready</span>
+              </div>
+            </div>
+            <div class="progress-track progress-lg">
+              <span class="progress-fill" id="readiness-bar" style="width: 60%;"></span>
+            </div>
+            <ul class="checklist" id="supply-checklist">
+              <li>
+                <label>
+                  <input type="checkbox" checked />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-text"><strong>40 pairs reusable work gloves</strong><small>Assigned to Priya · Confirmed</small></span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" checked />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-text"><strong>Biodegradable &amp; sorting bags (3 colors)</strong><small>120 bags packed · Zone A shed</small></span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" checked />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-text"><strong>Refillable drinking water station</strong><small>20L dispenser · South gate</small></span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-text"><strong>Long-reach litter grabbers (18 units)</strong><small>Pending pickup from civic center</small></span>
+                </label>
+              </li>
+              <li>
+                <label>
+                  <input type="checkbox" />
+                  <span class="check-box" aria-hidden="true"></span>
+                  <span class="check-text"><strong>First-aid kit &amp; safety vests</strong><small>Lead volunteer bringing extra box</small></span>
+                </label>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Waste Breakdown Donut -->
+          <article class="bento-card reveal">
+            <span class="badge badge-soft">Verified metrics</span>
+            <h3>Waste stream breakdown</h3>
+            <p>Categorize collected bags so recycling partners handle materials cleanly.</p>
+            <div class="donut-layout">
+              <svg class="donut-chart" viewBox="0 0 120 120" aria-label="Waste breakdown chart: Plastic 44 percent, Paper 24 percent, Glass and metal 20 percent, Organic 12 percent">
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#EAF4EC" stroke-width="15" />
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#157F47" stroke-width="15" stroke-dasharray="127.2 289.0" stroke-dashoffset="0" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#24A85B" stroke-width="15" stroke-dasharray="69.4 289.0" stroke-dashoffset="-127.2" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#74C69D" stroke-width="15" stroke-dasharray="57.8 289.0" stroke-dashoffset="-196.6" transform="rotate(-90 60 60)" />
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#B7E4C7" stroke-width="15" stroke-dasharray="34.6 289.0" stroke-dashoffset="-254.4" transform="rotate(-90 60 60)" />
+                <text x="60" y="57" text-anchor="middle" class="donut-val">38.6 t</text>
+                <text x="60" y="72" text-anchor="middle" class="donut-lbl">sorted</text>
+              </svg>
+              <ul class="legend-list">
+                <li><span class="swatch sw-1"></span><span>Plastic</span><strong>44%</strong></li>
+                <li><span class="swatch sw-2"></span><span>Paper &amp; card</span><strong>24%</strong></li>
+                <li><span class="swatch sw-3"></span><span>Glass &amp; metal</span><strong>20%</strong></li>
+                <li><span class="swatch sw-4"></span><span>Organic waste</span><strong>12%</strong></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Interactive Zone Map -->
+          <article class="bento-card reveal">
+            <span class="badge badge-soft">Zone coordination</span>
+            <h3>Tap a zone pin to inspect</h3>
+            <p>Balance team sizes across high-litter corridors without overlap.</p>
+            <div class="mini-map" role="region" aria-label="Interactive cleanup zone map">
+              <svg class="map-art" viewBox="0 0 360 155" fill="none" aria-hidden="true">
+                <rect width="360" height="155" rx="16" fill="#F2F8F3" />
+                <path d="M-10 112 C60 88, 128 124, 210 92 C275 66, 315 80, 370 58" stroke="#CFE9D7" stroke-width="24" stroke-linecap="round" />
+                <path d="M-10 112 C60 88, 128 124, 210 92 C275 66, 315 80, 370 58" stroke="#E5F4EA" stroke-width="8" stroke-linecap="round" />
+                <path d="M72 0 L98 155" stroke="#FFFFFF" stroke-width="10" />
+                <path d="M235 0 L212 155" stroke="#FFFFFF" stroke-width="10" />
+                <path d="M0 44 L360 32" stroke="#FFFFFF" stroke-width="8" />
+                <ellipse cx="155" cy="56" rx="44" ry="22" fill="#DCEFE2" />
+                <ellipse cx="298" cy="118" rx="38" ry="20" fill="#DCEFE2" />
+              </svg>
+              <button class="map-pin active" type="button" style="left: 24%; top: 56%;" data-zone="Zone A · River Steps" data-lead="Kavya Nair" data-bags="18 bags logged" data-team="12 volunteers">A</button>
+              <button class="map-pin" type="button" style="left: 46%; top: 34%;" data-zone="Zone B · North Lawn" data-lead="Rohan Menon" data-bags="11 bags logged" data-team="10 volunteers">B</button>
+              <button class="map-pin" type="button" style="left: 78%; top: 68%;" data-zone="Zone C · East Promenade" data-lead="Maya Thomas" data-bags="14 bags logged" data-team="12 volunteers">C</button>
+              <div class="map-info" id="map-info">
+                <strong id="map-zone-name">Zone A · River Steps</strong>
+                <span id="map-zone-meta">Lead: Kavya Nair · 12 volunteers · 18 bags logged</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Banner & Testimonials -->
+    <section class="section section-sage" id="impact">
+      <div class="container">
+        <div class="impact-banner reveal">
+          <div class="impact-banner-copy">
+            <span class="eyebrow eyebrow-dark">Community spotlight</span>
+            <h2>"Our Sunday drives went from 9 people to 45—and we finally know the exact weight we divert."</h2>
+            <p class="banner-attribution">Ananya Krishnan · Lead Organizer, Greenbelt Collective</p>
+          </div>
+          <div class="impact-banner-stats">
+            <div class="banner-stat">
+              <strong>6.2 hrs</strong>
+              <span>Saved coordinating each drive</span>
+            </div>
+            <div class="banner-stat">
+              <strong>3.1×</strong>
+              <span>Higher volunteer show-up rate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="quote-card reveal">
+            <p>"Having the supply checklist and zone pins in one clean view made our first coastal cleanup feel effortlessly organized."</p>
+            <footer>
+              <span class="avatar av-2" aria-hidden="true">DR</span>
+              <div>
+                <strong>Devika Rao</strong>
+                <span>Coastal Care Volunteer Lead</span>
+              </div>
+            </footer>
+          </blockquote>
+          <blockquote class="quote-card reveal">
+            <p>"Our city council approved recycling pickup in days because we exported verified plastic, glass, and organic totals straight from Cleana."</p>
+            <footer>
+              <span class="avatar av-1" aria-hidden="true">JS</span>
+              <div>
+                <strong>Jonas Silva</strong>
+                <span>Maplewood Neighborhood Trust</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <span class="section-kicker">Start today</span>
+          <h2>Ready to organize your next cleanup?</h2>
+          <p>Launch a neighborhood campaign in under two minutes, share your link, and watch your community show up.</p>
+          <div class="cta-actions">
+            <button class="btn btn-primary btn-lg" data-open-create type="button">Start a free campaign</button>
+            <a href="#campaigns" class="btn btn-outline btn-lg">Browse open drives</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+              <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">cleana</span>
+        </a>
+        <p>Community cleanup campaign management designed for calmer coordination and measurable local impact.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#campaigns">Explore campaigns</a></li>
+          <li><a href="#tools">Supply planner</a></li>
+          <li><a href="#tools">Zone coordination</a></li>
+          <li><a href="#impact">Impact reports</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#how-it-works">Organizer guide</a></li>
+          <li><a href="#how-it-works">Safety checklist</a></li>
+          <li><a href="#impact">Waste sorting chart</a></li>
+          <li><a href="#campaigns">Partner pickups</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="#campaigns">Local chapters</a></li>
+          <li><a href="#impact">Success stories</a></li>
+          <li><button class="footer-link-btn" data-open-create type="button">Host a drive</button></li>
+          <li><a href="mailto:hello@cleana.app">hello@cleana.app</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Cleana. Built for cleaner, greener communities.</span>
+      <div class="footer-meta-links">
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+        <a href="#top">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Create Campaign Modal -->
+  <div class="modal-backdrop" id="create-modal" role="dialog" aria-modal="true" aria-labelledby="create-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">New drive</span>
+          <h2 id="create-modal-title">Launch a cleanup campaign</h2>
+        </div>
+        <button class="icon-close" type="button" data-close-modal aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="create-campaign-form" class="modal-form" novalidate>
+        <div class="field">
+          <label for="camp-title">Campaign title</label>
+          <input id="camp-title" name="title" type="text" placeholder="e.g., Willow Creek Morning Sweep" required maxlength="64" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="camp-category">Category</label>
+            <select id="camp-category" name="category">
+              <option value="Parks">Parks</option>
+              <option value="Beaches">Beaches</option>
+              <option value="Rivers">Rivers</option>
+              <option value="Streets">Streets</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="camp-date">Date &amp; time</label>
+            <input id="camp-date" name="date" type="date" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="camp-location">Meeting point / neighborhood</label>
+          <input id="camp-location" name="location" type="text" placeholder="e.g., South Entrance Gazebo, Oakwood" required maxlength="70" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="camp-goal">Volunteer target</label>
+            <input id="camp-goal" name="goal" type="number" min="5" max="500" value="30" required />
+          </div>
+          <div class="field">
+            <label for="camp-bags">Target waste (bags)</label>
+            <input id="camp-bags" name="bags" type="number" min="5" max="500" value="40" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="camp-organizer">Organizer name</label>
+          <input id="camp-organizer" name="organizer" type="text" placeholder="Your name or community group" required maxlength="45" />
+        </div>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" type="button" data-close-modal>Cancel</button>
+          <button class="btn btn-primary" type="submit">Publish campaign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Campaign Details Modal -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-soft" id="detail-category">Parks</span>
+          <h2 id="detail-modal-title">Campaign Title</h2>
+        </div>
+        <button class="icon-close" type="button" data-close-modal aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="detail-media">
+        <img id="detail-image" src="" alt="" />
+      </div>
+      <p class="detail-desc" id="detail-description"></p>
+      <div class="detail-meta-grid">
+        <div class="detail-meta-box">
+          <span>Date &amp; time</span>
+          <strong id="detail-date"></strong>
+        </div>
+        <div class="detail-meta-box">
+          <span>Meeting point</span>
+          <strong id="detail-location"></strong>
+        </div>
+        <div class="detail-meta-box">
+          <span>Organizer</span>
+          <strong id="detail-organizer"></strong>
+        </div>
+        <div class="detail-meta-box">
+          <span>Waste goal</span>
+          <strong id="detail-bags"></strong>
+        </div>
+      </div>
+      <div class="detail-progress">
+        <div class="detail-progress-head">
+          <span id="detail-volunteer-label">0 / 0 volunteers joined</span>
+          <span id="detail-spots-label" class="spots-pill">Open</span>
+        </div>
+        <div class="progress-track progress-lg">
+          <span class="progress-fill" id="detail-progress-fill" style="width: 0%;"></span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" data-close-modal>Close</button>
+        <button class="btn btn-primary" type="button" id="detail-join-btn">Join this drive</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
