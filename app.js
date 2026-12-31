@@ -435,17 +435,22 @@
     }
   });
 
-  // Demo login toast
-  ['nav-join-code-btn', 'mobile-login-btn'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('click', () => {
-        mobileMenu.hidden = true;
-        menuToggle.setAttribute('aria-expanded', 'false');
-        showToast('Organizer sign-in is ready for backend connection.');
-      });
+  // Sync logged-in user badge in navbar
+  const navAuthLink = document.getElementById('nav-auth-link');
+  const mobileAuthLink = document.getElementById('mobile-auth-link');
+  const session = loadJSON('cleana_session_v1', null);
+  if (session && session.username) {
+    const label = session.username;
+    if (navAuthLink) {
+      navAuthLink.textContent = label;
+      navAuthLink.classList.remove('btn-ghost');
+      navAuthLink.classList.add('btn-outline');
+      navAuthLink.title = `Signed in as ${session.email}`;
     }
-  });
+    if (mobileAuthLink) {
+      mobileAuthLink.textContent = label;
+    }
+  }
 
   // Create campaign submission
   createForm.addEventListener('submit', (e) => {
