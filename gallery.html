@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Before &amp; After Gallery — Cleana</title>
+  <meta name="description" content="Explore interactive before-and-after photo transformations from completed Cleana community cleanup campaigns." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="gallery.css" />
+</head>
+<body class="gal-body">
+  <a class="skip-link" href="#gallery-main">Skip to photo gallery</a>
+
+  <!-- Header -->
+  <header class="site-header scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Cleana home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+            <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">cleana</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Homepage</a>
+        <a href="campaigns.html">Campaigns</a>
+        <a href="gallery.html" class="nav-active" aria-current="page">Gallery</a>
+        <a href="waste-tracker.html">Waste Tracking</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" id="gal-auth-link" href="auth.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="gal-main" id="gallery-main">
+    <div class="container">
+      <!-- Hero Header -->
+      <section class="gal-hero">
+        <div class="gal-hero-copy">
+          <span class="section-kicker">Verified transformations</span>
+          <h1>Before &amp; after gallery</h1>
+          <p>Drag any divider left or right to see the real difference our volunteers made across completed parks, beaches, rivers, and neighborhood streets.</p>
+          <div class="gal-chips">
+            <span class="gal-chip"><strong id="gc-count">0</strong> completed drives</span>
+            <span class="gal-chip gal-chip-green"><strong id="gc-kg">0 kg</strong> waste cleared</span>
+            <span class="gal-chip"><strong id="gc-vols">0</strong> volunteers</span>
+          </div>
+        </div>
+        <div class="gal-hero-actions">
+          <button type="button" class="btn btn-primary" id="open-upload-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            Add before &amp; after
+          </button>
+          <a href="waste-tracker.html" class="btn btn-outline">Waste tracker</a>
+        </div>
+      </section>
+
+      <!-- Toolbar: Filters + View Toggle -->
+      <section class="gal-toolbar" aria-label="Filter gallery">
+        <div class="filter-pills" role="tablist" aria-label="Filter by environment">
+          <button class="pill active" type="button" data-g-filter="all" role="tab" aria-selected="true">All places</button>
+          <button class="pill" type="button" data-g-filter="Rivers" role="tab" aria-selected="false">Rivers</button>
+          <button class="pill" type="button" data-g-filter="Beaches" role="tab" aria-selected="false">Beaches</button>
+          <button class="pill" type="button" data-g-filter="Parks" role="tab" aria-selected="false">Parks</button>
+          <button class="pill" type="button" data-g-filter="Streets" role="tab" aria-selected="false">Streets</button>
+        </div>
+
+        <div class="gal-mode-toggle" role="group" aria-label="Comparison view mode">
+          <button type="button" class="gmode-btn active" data-mode="slider" aria-pressed="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><line x1="12" y1="5" x2="12" y2="19"/></svg>
+            Slider
+          </button>
+          <button type="button" class="gmode-btn" data-mode="side" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="14" x="2" y="5" rx="1.5"/><rect width="8" height="14" x="14" y="5" rx="1.5"/></svg>
+            Side-by-side
+          </button>
+        </div>
+      </section>
+
+      <!-- Gallery Grid -->
+      <section aria-label="Completed campaign photo comparisons">
+        <div class="gal-grid mode-slider" id="gal-grid"></div>
+        <div class="empty-state" id="gal-empty" hidden>
+          <h3>No completed photos in this category yet</h3>
+          <p>Switch back to all places or upload a before-and-after transformation pair.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Full-Screen Comparison Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="modal-panel lb-panel">
+      <div class="modal-head">
+        <div>
+          <span class="badge badge-soft" id="lb-category">Rivers</span>
+          <h2 id="lb-title">Campaign Transformation</h2>
+        </div>
+        <button class="icon-close" type="button" id="lb-close" aria-label="Close lightbox">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="ba-slider lb-slider" id="lb-slider" style="--pos: 50%;">
+        <img class="ba-img ba-after" id="lb-after" src="" alt="After cleanup" />
+        <div class="ba-before-clip">
+          <img class="ba-img ba-before" id="lb-before" src="" alt="Before cleanup" />
+        </div>
+        <span class="ba-tag ba-tag-before">Before</span>
+        <span class="ba-tag ba-tag-after">After</span>
+        <div class="ba-divider" aria-hidden="true">
+          <span class="ba-handle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m10 17-5-5 5-5"/><path d="m14 7 5 5-5 5"/></svg>
+          </span>
+        </div>
+        <input class="ba-range" id="lb-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after photos" />
+      </div>
+      <p class="lb-desc" id="lb-desc"></p>
+      <div class="lb-meta" id="lb-meta"></div>
+    </div>
+  </div>
+
+  <!-- Add Before & After Modal -->
+  <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">Share impact</span>
+          <h2 id="upload-modal-title">Add before &amp; after photos</h2>
+        </div>
+        <button class="icon-close" type="button" id="up-close" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="upload-form" class="modal-form" novalidate>
+        <div class="field">
+          <label for="up-title">Campaign name</label>
+          <input id="up-title" type="text" placeholder="e.g., Central Canal Cleanup" maxlength="64" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="up-category">Category</label>
+            <select id="up-category">
+              <option value="Rivers">Rivers</option>
+              <option value="Beaches">Beaches</option>
+              <option value="Parks">Parks</option>
+              <option value="Streets">Streets</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="up-location">Location</label>
+            <input id="up-location" type="text" placeholder="e.g., North Bridge" maxlength="60" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="up-kg">Waste cleared (kg)</label>
+            <input id="up-kg" type="number" min="1" max="5000" value="48" required />
+          </div>
+          <div class="field">
+            <label for="up-vols">Volunteers</label>
+            <input id="up-vols" type="number" min="1" max="500" value="22" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="up-before">Before photo</label>
+            <input id="up-before" type="file" accept="image/*" class="file-input" />
+          </div>
+          <div class="field">
+            <label for="up-after">After photo</label>
+            <input id="up-after" type="file" accept="image/*" class="file-input" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="up-note">Short summary</label>
+          <textarea id="up-note" rows="2" maxlength="200" placeholder="Describe what was cleared and recycled..." style="padding:10px 12px;border-radius:12px;border:1px solid var(--border-strong);font:inherit;resize:vertical;"></textarea>
+        </div>
+        <p class="form-error" id="up-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="up-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish transformation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="gallery.js"></script>
+</body>
+</html>
