@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrator Dashboard — Cleana</title>
+  <meta name="description" content="Centralized Cleana administrator console to manage cleanup campaigns, registered volunteers, community complaints, and downloadable reports." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157F47'/%3E%3Cpath d='M9 21c0-6.5 5.2-11.5 14-12-0.5 8.8-5.5 14-12 14-0.7 0-1.4-0.1-2-0.2z' fill='%23ffffff'/%3E%3Cpath d='M10 22c3.5-3.5 6.8-6 10.5-8' stroke='%23157F47' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="dash-body">
+  <a class="skip-link" href="#admin-main">Skip to admin dashboard</a>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="dash-layout">
+    <!-- Shared Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Administrator navigation">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand" aria-label="Cleana home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18.5C5 10.8 10.7 5.2 20 4.5C19.3 13.8 13.7 19.5 6 19.5C5.6 19.5 5.3 19.5 5 18.5Z" fill="currentColor" />
+              <path d="M6.2 19.2C9.8 15.2 13.4 12.2 17.4 9.6" stroke="#157F47" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">cleana</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" type="button" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-label">Administration</span>
+        <a href="admin.html" class="side-link active" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Admin Console
+        </a>
+        <a href="dashboard.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="volunteers.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Volunteers
+        </a>
+        <a href="tasks.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Tasks
+        </a>
+        <a href="attendance.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+          Attendance
+        </a>
+        <a href="waste-tracker.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/><path d="m9.5 6.5 1.4-2.4a1.8 1.8 0 0 1 3.1 0l3.7 6.4"/><path d="m14 15-3 3 3 3"/></svg>
+          Waste Tracking
+        </a>
+        <a href="progress.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          Campaign Progress
+        </a>
+
+        <span class="sidebar-label sidebar-label-spaced">Community Pages</span>
+        <a href="report.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+          Complaints Form
+        </a>
+        <a href="notifications.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Notifications
+        </a>
+        <a href="index.html" class="side-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Homepage
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="auth.html" class="profile-chip">
+          <span class="profile-avatar" id="profile-avatar">AD</span>
+          <div class="profile-meta">
+            <strong id="profile-name">Administrator</strong>
+            <span id="profile-sub">Full system access</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="dash-content">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1>Administrator Dashboard</h1>
+            <p class="topbar-sub">Centralized management for campaigns, volunteers, complaints, and reports</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="adm-print-btn">Print summary</button>
+          <a href="register-campaign.html" class="btn btn-primary btn-sm">+ New campaign</a>
+        </div>
+      </header>
+
+      <main class="dash-main" id="admin-main">
+        <!-- 4 Executive KPI Cards -->
+        <section class="kpi-grid" aria-label="Administration metrics">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Campaigns</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="adm-kpi-camps">0</div>
+            <div class="kpi-foot"><span class="kpi-pill" id="adm-kpi-camps-pill">Active drives</span></div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Volunteers</span>
+              <span class="kpi-icon icon-solid" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="adm-kpi-vols">0</div>
+            <div class="kpi-foot"><span class="kpi-pill" id="adm-kpi-vols-pill">Registered roster</span></div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Open Complaints</span>
+              <span class="kpi-icon icon-pending" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="adm-kpi-complaints">0</div>
+            <div class="kpi-foot"><span class="kpi-pill pill-pending" id="adm-kpi-comp-pill">0 resolved</span></div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Waste Logged</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.8 1.8 0 0 0 0-1.79l-1.95-3.4"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="adm-kpi-waste">0 kg</div>
+            <div class="kpi-foot"><span class="kpi-pill" id="adm-kpi-waste-pill">0 logs recorded</span></div>
+          </article>
+        </section>
+
+        <!-- Unified Tabbed Admin Console -->
+        <section class="panel adm-console" aria-label="Administrator management tabs">
+          <div class="adm-tab-bar">
+            <div class="seg-tabs adm-tabs" role="tablist" aria-label="Manage sections">
+              <button class="seg-tab active" type="button" data-tab="campaigns" role="tab" aria-selected="true">Campaigns</button>
+              <button class="seg-tab" type="button" data-tab="volunteers" role="tab" aria-selected="false">Volunteers</button>
+              <button class="seg-tab" type="button" data-tab="complaints" role="tab" aria-selected="false">Complaints</button>
+              <button class="seg-tab" type="button" data-tab="reports" role="tab" aria-selected="false">Reports</button>
+            </div>
+
+            <label class="dash-search adm-search" id="adm-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="adm-search" placeholder="Filter records..." autocomplete="off" />
+            </label>
+          </div>
+
+          <!-- Tab 1: Campaigns -->
+          <div class="adm-pane" id="pane-campaigns" role="tabpanel">
+            <div class="pane-head">
+              <h2>Manage Cleanup Campaigns</h2>
+              <a href="register-campaign.html" class="btn btn-primary btn-sm">+ Create campaign</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Campaign</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Volunteers</th>
+                    <th>Status</th>
+                    <th class="th-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-camps-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2: Volunteers -->
+          <div class="adm-pane" id="pane-volunteers" role="tabpanel" hidden>
+            <div class="pane-head">
+              <h2>Manage Registered Volunteers</h2>
+              <div class="pane-actions">
+                <a href="volunteers.html" class="btn btn-outline btn-sm">Full directory</a>
+                <a href="register-volunteer.html" class="btn btn-primary btn-sm">+ Register volunteer</a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Campaign</th>
+                    <th>Tasks</th>
+                    <th class="th-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-vols-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Complaints -->
+          <div class="adm-pane" id="pane-complaints" role="tabpanel" hidden>
+            <div class="pane-head">
+              <h2>Manage Community Complaints</h2>
+              <a href="report.html" class="btn btn-outline btn-sm">Open report form</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Issue &amp; location</th>
+                    <th>Severity</th>
+                    <th>Votes</th>
+                    <th>Status</th>
+                    <th class="th-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-comp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 4: Reports & Analytics -->
+          <div class="adm-pane" id="pane-reports" role="tabpanel" hidden>
+            <div class="pane-head">
+              <h2>Reports &amp; Exports</h2>
+              <span class="badge badge-soft">Live browser snapshot</span>
+            </div>
+
+            <div class="adm-report-metrics" id="adm-report-metrics"></div>
+
+            <div class="adm-export-grid">
+              <article class="exp-card">
+                <h3>Campaigns Report</h3>
+                <p>Export all campaigns with category, date, location, volunteer counts, and bag targets.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-export="campaigns">Download CSV</button>
+              </article>
+
+              <article class="exp-card">
+                <h3>Volunteers Report</h3>
+                <p>Export full volunteer roster including names, emails, phones, addresses, and availability.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-export="volunteers">Download CSV</button>
+              </article>
+
+              <article class="exp-card">
+                <h3>Complaints Report</h3>
+                <p>Export all reported unclean locations, severity, upvote counts, and current resolution status.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-export="complaints">Download CSV</button>
+              </article>
+
+              <article class="exp-card">
+                <h3>Waste Collection Report</h3>
+                <p>Export recorded bag counts, weights (kg), waste stream types, and collection dates.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-export="waste">Download CSV</button>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
